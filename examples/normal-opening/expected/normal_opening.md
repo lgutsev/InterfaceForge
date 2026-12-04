@@ -4,7 +4,7 @@ Regenerate with `iface validate normal-opening examples/normal-opening/manifest.
 
 - Points: `points.jsonl` sha256 `29408f24a97f705750a175cb8135b4555f0907d61a45d240632115a80bada122`
 - Manifest: `manifest.json` sha256 `fce1066ba25607ab96fdd6334cffdb506ec8e6a0c82aa4f10ceb167b2c6784bc`
-- Code: interfaceforge 0.1.0 commit `af7e166de91d4e3852a8e7ac904a036fd4f71bb9` (dirty: True); pin `None`, matches: None
+- Code: interfaceforge 0.1.0 commit `3ae29817c6b144b0f7e105582c6783182348b52b` (dirty: True); pin `None`, matches: None
 - Reference backend: `dft`
 - Run flags: code_revision_not_pinned
 

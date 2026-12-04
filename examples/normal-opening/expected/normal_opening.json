@@ -1154,12 +1154,17 @@
         "largest_sampled_traction_gpa": 14.726756940790276,
         "largest_sampled_opening_a": 0.7,
         "largest_sampled_point_id": "p06",
+        "largest_secant_traction_gpa": 14.499922909184411,
+        "largest_secant_interval_a": [
+          0.9,
+          1.0
+        ],
         "gaps_present": true
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.4434112826605072,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -2408,12 +2413,17 @@
         "largest_sampled_traction_gpa": 14.69673322546314,
         "largest_sampled_opening_a": 0.8,
         "largest_sampled_point_id": "p07",
+        "largest_secant_traction_gpa": 14.699134027071622,
+        "largest_secant_interval_a": [
+          0.8,
+          0.9
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.4434112826605072,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -3671,12 +3681,17 @@
         "largest_sampled_traction_gpa": 13.520994567961758,
         "largest_sampled_opening_a": 0.8,
         "largest_sampled_point_id": "p07",
+        "largest_secant_traction_gpa": 13.523203308639586,
+        "largest_secant_interval_a": [
+          0.8,
+          0.9
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.40793838880263433,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -4934,12 +4949,17 @@
         "largest_sampled_traction_gpa": 13.96189655451289,
         "largest_sampled_opening_a": 0.8,
         "largest_sampled_point_id": "p07",
+        "largest_secant_traction_gpa": 13.964177313033058,
+        "largest_secant_interval_a": [
+          0.8,
+          0.9
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.4212407282315841,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -6197,12 +6217,17 @@
         "largest_sampled_traction_gpa": 14.69673322546314,
         "largest_sampled_opening_a": 0.8,
         "largest_sampled_point_id": "p07",
+        "largest_secant_traction_gpa": 14.699134027071622,
+        "largest_secant_interval_a": [
+          0.8,
+          0.9
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.4434112826605072,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -7460,12 +7485,17 @@
         "largest_sampled_traction_gpa": 15.137635218689173,
         "largest_sampled_opening_a": 0.8,
         "largest_sampled_point_id": "p07",
+        "largest_secant_traction_gpa": 15.140108058164719,
+        "largest_secant_interval_a": [
+          0.8,
+          0.9
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.4567136220894569,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -8723,12 +8753,17 @@
         "largest_sampled_traction_gpa": 15.578537218593931,
         "largest_sampled_opening_a": 0.8,
         "largest_sampled_point_id": "p07",
+        "largest_secant_traction_gpa": 15.58108207590802,
+        "largest_secant_interval_a": [
+          0.8,
+          0.9
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.4700159650677322,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -9986,12 +10021,17 @@
         "largest_sampled_traction_gpa": 16.01943921181996,
         "largest_sampled_opening_a": 0.8,
         "largest_sampled_point_id": "p07",
+        "largest_secant_traction_gpa": 16.022056093651297,
+        "largest_secant_interval_a": [
+          0.8,
+          0.9
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.48331830448605595,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -11555,12 +11595,17 @@
         "largest_sampled_traction_gpa": 14.65503542544536,
         "largest_sampled_opening_a": 0.4,
         "largest_sampled_point_id": "p09",
+        "largest_secant_traction_gpa": 14.704853989024002,
+        "largest_secant_interval_a": [
+          0.25,
+          0.4
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": true,
         "reason": null,
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 12.705576044466314,
         "d_star_a": -0.44275437913545984,
         "bracket_opening_a": [
@@ -11954,12 +11999,17 @@
         "largest_sampled_traction_gpa": 14.336099300279933,
         "largest_sampled_opening_a": 0.6,
         "largest_sampled_point_id": "p05",
+        "largest_secant_traction_gpa": 13.829461281497206,
+        "largest_secant_interval_a": [
+          0.5,
+          0.6
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.4434112826605072,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -13208,12 +13258,17 @@
         "largest_sampled_traction_gpa": 14.69673321878824,
         "largest_sampled_opening_a": 0.8,
         "largest_sampled_point_id": "p07",
+        "largest_secant_traction_gpa": 14.699134020392929,
+        "largest_secant_interval_a": [
+          0.8,
+          0.9
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.44341128265949553,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -14637,12 +14692,17 @@
         "largest_sampled_traction_gpa": 8.847504213591801,
         "largest_sampled_opening_a": 0.7,
         "largest_sampled_point_id": "p10",
+        "largest_secant_traction_gpa": 8.852388248669824,
+        "largest_secant_interval_a": [
+          0.62,
+          0.7
+        ],
         "gaps_present": false
       },
       "zero_traction": {
         "resolved": false,
         "reason": "no_accepted_point_on_both_sides_of_zero_traction",
-        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
+        "method": "d_star is the zero of the linear interpolant of the node tractions between two adjacent points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those two points using their node tractions",
         "traction_at_zero_opening_gpa": 0.06415365164295925,
         "d_star_a": null,
         "bracket_opening_a": null,
@@ -17649,7 +17709,7 @@
     "revision_matches_pin": null,
     "require_fmax": true,
     "interfaceforge_version": "0.1.0",
-    "git_commit": "af7e166de91d4e3852a8e7ac904a036fd4f71bb9",
+    "git_commit": "3ae29817c6b144b0f7e105582c6783182348b52b",
     "git_dirty": true
   },
   "regenerate_command": "iface validate normal-opening examples/normal-opening/manifest.json examples/normal-opening/expected",

@@ -196,7 +196,11 @@ accepted point on each side brackets it. The bracket is reported. Otherwise
 a bound on the peak: an end-point stencil can overshoot it.
 
 The reported peak is a sampled node, not a fit. Its accuracy is set by the
-spacing of the bracket.
+spacing of the bracket. A three-point stencil averages the slopes on either
+side of a node, so where the traction falls sharply just past the peak the node
+value sits below the steepest interval. `largest_secant_traction_gpa` and its
+interval are reported next to the peak for that reason; on the first real
+committee rows the node peak was 2 to 3% below it.
 
 **Abrupt configuration change.** Between adjacent accepted points, any of: `g`
 drops by more than `abrupt_energy_drop_j_m2` directly after an interval in which
@@ -227,8 +231,9 @@ load, `T(0)` is not zero and `g` measured from `E(0)` is not a work of
 separation. `zero_traction` therefore reports `traction_at_zero_opening_gpa`
 and, when it can be bracketed, the zero-traction opening `d_star_a`: the zero
 of the linear interpolant of the node tractions between two adjacent points of
-one smooth segment with `T ≤ 0` below and `T > 0` above (the last such crossing
-below the largest sampled traction). `g(d*)` is the cubic Hermite interpolant
+one smooth segment with `T ≤ 0` below and `T > 0` above. Only the first such
+crossing counts, and only if no point at a smaller opening is in tension, so a
+sign change of noise on the separated plateau is never taken for `d*`. `g(d*)` is the cubic Hermite interpolant
 through those two points using their node tractions. The work of separation is
 then given twice, as `work_of_separation_j_m2` (from `E(0)`) and
 `work_of_separation_from_d_star_j_m2` (from `E(d*)`), with

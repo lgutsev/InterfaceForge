@@ -148,6 +148,12 @@ class AnalyticCurveTests(unittest.TestCase):
         self.assertTrue(curve["peak"]["resolved"])
         self.assertAlmostEqual(work["work_of_separation_j_m2"], (W - uber(shift)) * EV_A2_TO_J_M2, delta=0.001)
         self.assertAlmostEqual(work["work_of_separation_from_d_star_j_m2"], W * EV_A2_TO_J_M2, delta=0.003)
+        # A sign change of noise on the far plateau is not taken for d_star.
+        noisy = make_rows(GRID, uber)
+        for row, wiggle in zip(noisy[-5:], (0.0, -0.002, 0.003, -0.002, 0.001), strict=True):
+            row["energy_ev"] += AREA * wiggle
+        self.assertIsNone(curve_of(noisy)["zero_traction"]["d_star_a"])
+        self.assertGreater(curve["peak"]["largest_secant_traction_gpa"], 0.95 * curve["peak"]["peak_traction_gpa"])
         # Without points below d = 0 the zero-traction opening is not bracketed.
         unbracketed = curve_of(make_rows(GRID, energy))
         self.assertFalse(unbracketed["zero_traction"]["resolved"])

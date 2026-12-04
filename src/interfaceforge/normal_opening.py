@@ -779,7 +779,7 @@ def analyze_curve(
                 points[index]["traction_ev_a3"] = float(slope)
                 points[index]["traction_gpa"] = float(slope) * EV_A3_TO_GPA
 
-    curve["peak"] = _peak(rows, points, accepted, segments, abrupt_after)
+    curve["peak"] = _peak(rows, points, accepted, segments, abrupt_after, intervals)
     curve["zero_traction"] = _zero_traction(rows, points, segments, curve["peak"], zero_index, intervals)
     curve["failure"] = _failure(rows, points, accepted, curve, tol, fraction_source)
     curve["work_of_separation"] = _work_of_separation(rows, points, accepted, tol, curve["zero_traction"])
@@ -799,6 +799,7 @@ def _peak(
     accepted: Sequence[bool],
     segments: Sequence[list[int]],
     abrupt_after: set[int],
+    intervals: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
     result: dict[str, Any] = {
         "resolved": False,
@@ -813,8 +814,14 @@ def _peak(
         "largest_sampled_traction_gpa": None,
         "largest_sampled_opening_a": None,
         "largest_sampled_point_id": None,
+        "largest_secant_traction_gpa": None,
+        "largest_secant_interval_a": None,
         "gaps_present": not all(accepted),
     }
+    if intervals:
+        steepest = max(intervals, key=lambda item: item["secant_traction_ev_a3"])
+        result["largest_secant_traction_gpa"] = steepest["secant_traction_gpa"]
+        result["largest_secant_interval_a"] = steepest["opening_a"]
     candidates = [index for index, point in enumerate(points) if point["traction_ev_a3"] is not None]
     if not candidates:
         result["reason"] = "no_traction"
@@ -875,8 +882,9 @@ def _zero_traction(
         "reason": None,
         "method": (
             "d_star is the zero of the linear interpolant of the node tractions between two adjacent "
-            "points of one smooth segment (T <= 0 below, T > 0 above); g(d_star) is the cubic Hermite "
-            "interpolant of g through those two points using their node tractions"
+            "points of one smooth segment (T <= 0 below, T > 0 above), accepted only if no point at a "
+            "smaller opening has T > 0; g(d_star) is the cubic Hermite interpolant of g through those "
+            "two points using their node tractions"
         ),
         "traction_at_zero_opening_gpa": points[zero_index]["traction_gpa"],
         "d_star_a": None,
@@ -893,23 +901,29 @@ def _zero_traction(
     if limit is None:
         result["reason"] = "no_traction"
         return result
+    # Both estimates take the first rising crossing and require every traction below it to be
+    # non-tensile. A sign change of plateau noise far beyond the loading branch is not d_star.
     for first, second in zip(intervals, intervals[1:], strict=False):
         low = first["force_check"].get("force_traction_ev_a3")
         high = second["force_check"].get("force_traction_ev_a3")
-        if low is None or high is None or first["to_point_id"] != second["from_point_id"]:
-            continue
-        if low <= 0.0 < high and second["mid_opening_a"] <= limit:
+        if low is None or low > 0.0:
+            break
+        if high is None or first["to_point_id"] != second["from_point_id"]:
+            break
+        if high > 0.0:
             lower_mid, upper_mid = first["mid_opening_a"], second["mid_opening_a"]
             result["d_star_from_t_gen_a"] = lower_mid - low / (high - low) * (upper_mid - lower_mid)
             result["d_star_from_t_gen_bracket_a"] = [lower_mid, upper_mid]
+            break
     crossing: tuple[int, int] | None = None
-    for segment in segments:
-        for lower, upper in zip(segment, segment[1:], strict=False):
-            low, high = points[lower]["traction_ev_a3"], points[upper]["traction_ev_a3"]
-            if low is None or high is None or rows[upper]["opening_per_plane_a"] > limit:
-                continue
-            if low <= 0.0 < high:
-                crossing = (lower, upper)  # keep the last rising crossing below the maximum
+    first = segments[0] if segments else []
+    for lower, upper in zip(first, first[1:], strict=False):
+        low, high = points[lower]["traction_ev_a3"], points[upper]["traction_ev_a3"]
+        if low is None or high is None or low > 0.0:
+            break
+        if high > 0.0:
+            crossing = (lower, upper)
+            break
     if crossing is None:
         result["reason"] = "no_accepted_point_on_both_sides_of_zero_traction"
         return result
@@ -1390,7 +1404,8 @@ _CURVE_FIELDS = (
     "path_id", "backend", "member_id", "geometry_source", "status", "n_active_planes", "area_a2",
     "zero_point_id", "points", "accepted_points", "peak_resolved", "peak_reason", "peak_traction_gpa",
     "peak_opening_a", "peak_bracket_lower_a", "peak_bracket_upper_a", "largest_sampled_traction_gpa",
-    "largest_sampled_opening_a", "failure_resolved", "failure_criterion", "failure_reason",
+    "largest_sampled_opening_a", "largest_secant_traction_gpa", "failure_resolved", "failure_criterion",
+    "failure_reason",
     "failure_opening_lower_a", "failure_opening_upper_a", "failure_local_opening_lower_a",
     "failure_local_opening_upper_a", "failure_site", "traction_at_zero_opening_gpa", "d_star_a", "d_star_from_t_gen_a",
     "work_relative_to", "work_of_separation_j_m2", "work_of_separation_from_d_star_j_m2",
@@ -1449,6 +1464,7 @@ def curve_summary_row(curve: Mapping[str, Any]) -> dict[str, Any]:
         peak_bracket_upper_a=bracket[1],
         largest_sampled_traction_gpa=peak["largest_sampled_traction_gpa"],
         largest_sampled_opening_a=peak["largest_sampled_opening_a"],
+        largest_secant_traction_gpa=peak["largest_secant_traction_gpa"],
         failure_resolved=failure["resolved"],
         failure_criterion=failure["criterion"],
         failure_reason=failure["reason"],
