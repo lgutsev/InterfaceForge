@@ -111,6 +111,15 @@ CONVENTIONS: dict[str, str] = {
 }
 
 _KEY_FIELDS = ("path_id", "backend", "member_id", "geometry_source")
+_ROW_FIELDS = frozenset(
+    {
+        "path_id", "backend", "member_id", "geometry_source", "point_id", "reference_point_id", "start_from",
+        "opening_per_plane_a", "grip_displacement_a", "measured_local_opening_a", "n_active_planes",
+        "planes_equivalent", "cell_a", "area_axis", "reference_area_a2", "energy_ev", "convergence",
+        "fmax_free_ev_a", "ionic_steps", "stress_kbar", "grips", "composition", "boundary_id", "settings_id",
+        "configuration_tag", "failure_site", "structure_ref",
+    }
+)
 
 
 # --------------------------------------------------------------------------- IO
@@ -264,6 +273,8 @@ def _normalize_row(raw: Mapping[str, Any], where: str) -> dict[str, Any]:
         "configuration_tag": raw.get("configuration_tag"),
         "failure_site": raw.get("failure_site"),
         "structure_ref": raw.get("structure_ref"),
+        # Fields this tool does not know are carried to the output untouched.
+        "extra": {str(key): value for key, value in raw.items() if key not in _ROW_FIELDS},
     }
 
 
@@ -528,6 +539,7 @@ def _point_record(row: Mapping[str, Any]) -> dict[str, Any]:
         "flags": [],
         "failure_site": row["failure_site"],
         "structure_ref": row["structure_ref"],
+        "extra": dict(row.get("extra") or {}),
     }
 
 
@@ -768,7 +780,7 @@ def analyze_curve(
                 points[index]["traction_gpa"] = float(slope) * EV_A3_TO_GPA
 
     curve["peak"] = _peak(rows, points, accepted, segments, abrupt_after)
-    curve["zero_traction"] = _zero_traction(rows, points, segments, curve["peak"], zero_index)
+    curve["zero_traction"] = _zero_traction(rows, points, segments, curve["peak"], zero_index, intervals)
     curve["failure"] = _failure(rows, points, accepted, curve, tol, fraction_source)
     curve["work_of_separation"] = _work_of_separation(rows, points, accepted, tol, curve["zero_traction"])
     curve["force_check"] = _force_summary(intervals)
@@ -854,6 +866,7 @@ def _zero_traction(
     segments: Sequence[list[int]],
     peak: Mapping[str, Any],
     zero_index: int,
+    intervals: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
     """Zero-traction opening d_star: where the node traction rises through zero."""
 
@@ -871,11 +884,24 @@ def _zero_traction(
         "bracket_point_ids": None,
         "energy_at_d_star_ev_a2": None,
         "energy_at_d_star_j_m2": None,
+        # Diagnostic only: the same crossing in the force-derived traction, which exists at
+        # interval midpoints. Linear interpolation between two consecutive checked intervals.
+        "d_star_from_t_gen_a": None,
+        "d_star_from_t_gen_bracket_a": None,
     }
     limit = peak["largest_sampled_opening_a"]
     if limit is None:
         result["reason"] = "no_traction"
         return result
+    for first, second in zip(intervals, intervals[1:], strict=False):
+        low = first["force_check"].get("force_traction_ev_a3")
+        high = second["force_check"].get("force_traction_ev_a3")
+        if low is None or high is None or first["to_point_id"] != second["from_point_id"]:
+            continue
+        if low <= 0.0 < high and second["mid_opening_a"] <= limit:
+            lower_mid, upper_mid = first["mid_opening_a"], second["mid_opening_a"]
+            result["d_star_from_t_gen_a"] = lower_mid - low / (high - low) * (upper_mid - lower_mid)
+            result["d_star_from_t_gen_bracket_a"] = [lower_mid, upper_mid]
     crossing: tuple[int, int] | None = None
     for segment in segments:
         for lower, upper in zip(segment, segment[1:], strict=False):
@@ -1366,7 +1392,7 @@ _CURVE_FIELDS = (
     "peak_opening_a", "peak_bracket_lower_a", "peak_bracket_upper_a", "largest_sampled_traction_gpa",
     "largest_sampled_opening_a", "failure_resolved", "failure_criterion", "failure_reason",
     "failure_opening_lower_a", "failure_opening_upper_a", "failure_local_opening_lower_a",
-    "failure_local_opening_upper_a", "failure_site", "traction_at_zero_opening_gpa", "d_star_a",
+    "failure_local_opening_upper_a", "failure_site", "traction_at_zero_opening_gpa", "d_star_a", "d_star_from_t_gen_a",
     "work_relative_to", "work_of_separation_j_m2", "work_of_separation_from_d_star_j_m2",
     "energy_at_largest_gap_j_m2", "energy_at_largest_gap_from_d_star_j_m2",
     "largest_completed_opening_a", "work_of_separation_reason",
@@ -1433,6 +1459,7 @@ def curve_summary_row(curve: Mapping[str, Any]) -> dict[str, Any]:
         failure_site=";".join(site) if isinstance(site, list) else site,
         traction_at_zero_opening_gpa=curve["zero_traction"]["traction_at_zero_opening_gpa"],
         d_star_a=curve["zero_traction"]["d_star_a"],
+        d_star_from_t_gen_a=curve["zero_traction"]["d_star_from_t_gen_a"],
         work_relative_to=work["relative_to"],
         work_of_separation_j_m2=work["work_of_separation_j_m2"],
         work_of_separation_from_d_star_j_m2=work["work_of_separation_from_d_star_j_m2"],
@@ -1665,12 +1692,20 @@ def write_reports(
         "curves_csv": str(out / "normal_opening_curves.csv"),
         "markdown": str(out / "normal_opening.md"),
     }
+    extra_names = sorted({name for curve in payload["curves"] for point in curve["points"] for name in point["extra"]})
     with Path(outputs["points_csv"]).open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=_POINT_FIELDS, extrasaction="ignore")
+        writer = csv.DictWriter(
+            handle, fieldnames=[*_POINT_FIELDS, *(f"extra.{name}" for name in extra_names)], extrasaction="ignore"
+        )
         writer.writeheader()
         for curve in payload["curves"]:
             for point in curve["points"]:
-                writer.writerow({**point, "flags": ";".join(point["flags"])})
+                extras = {
+                    f"extra.{name}": value if isinstance(value, (str, int, float)) or value is None
+                    else json.dumps(_clean(value))
+                    for name, value in point["extra"].items()
+                }
+                writer.writerow({**point, "flags": ";".join(point["flags"]), **extras})
     with Path(outputs["curves_csv"]).open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=_CURVE_FIELDS, extrasaction="ignore")
         writer.writeheader()

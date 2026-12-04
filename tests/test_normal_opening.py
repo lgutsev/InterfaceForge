@@ -424,6 +424,14 @@ class GripForceTests(unittest.TestCase):
         self.assertEqual(curve["force_check"]["status_counts"], {"agree": len(openings) - 1})
         self.assertEqual(curve["intervals"][0]["force_check"]["relation"], "variable_cell")
         self.assertLess(curve["force_check"]["max_abs_difference_gpa"], 0.05)
+        # The path starts at the zero-traction opening, so d_star is not bracketed ...
+        self.assertIsNone(curve["zero_traction"]["d_star_a"])
+        self.assertIsNone(curve["zero_traction"]["d_star_from_t_gen_a"])
+        # ... until points on the compressive side are added; both estimates then find d = 0.
+        wider = curve_of(self._two_seam_rows([-0.3, -0.2, -0.1, -0.04, *openings]))
+        self.assertEqual(wider["force_check"]["disagree"], 0)
+        self.assertAlmostEqual(wider["zero_traction"]["d_star_a"], 0.0, delta=0.005)
+        self.assertAlmostEqual(wider["zero_traction"]["d_star_from_t_gen_a"], 0.0, delta=0.005)
         # Without the stress the check is declined, not run with the fixed-cell formula.
         declined = curve_of(self._two_seam_rows(openings, with_stress=False))
         self.assertEqual(
@@ -521,7 +529,8 @@ class EntryPointTests(unittest.TestCase):
     def test_cli_writes_table_plots_and_regeneration_command(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            rows = make_rows(GRID, uber) + make_rows([0.0, 0.1, 0.25, 0.4], uber, path_id="short")
+            rows = make_rows(GRID, uber, protocol="chain", plane_spacing_growth_a=[0.1, 0.2])
+            rows += make_rows([0.0, 0.1, 0.25, 0.4], uber, path_id="short")
             manifest = self._write(root, rows)
             out = root / "out"
             buffer = io.StringIO()
@@ -546,6 +555,11 @@ class EntryPointTests(unittest.TestCase):
                 table = list(csv.DictReader(handle))
             self.assertEqual(len(table), len(rows))
             self.assertEqual(table[3]["structure_ref"], rows[3]["structure_ref"])
+            # Fields the tool does not know pass through to the JSON and the table.
+            self.assertEqual(payload["curves"][0]["points"][3]["extra"], {"protocol": "chain", "plane_spacing_growth_a": [0.1, 0.2]})
+            self.assertEqual(table[3]["extra.protocol"], "chain")
+            self.assertEqual(json.loads(table[3]["extra.plane_spacing_growth_a"]), [0.1, 0.2])
+            self.assertEqual(table[-1]["extra.protocol"], "")
             self.assertAlmostEqual(float(table[9]["traction_gpa"]), payload["curves"][0]["points"][9]["traction_gpa"])
             with (out / "normal_opening_curves.csv").open(encoding="utf-8", newline="") as handle:
                 curves = {row["path_id"]: row for row in csv.DictReader(handle)}

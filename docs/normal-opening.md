@@ -146,6 +146,11 @@ not silently absent.
 `grip_displacement_a` and `measured_local_opening_a` are separate fields and
 neither replaces `d`.
 
+Any other field on a row (for example `protocol`) is carried untouched into
+each point's `extra` object in the JSON and into an `extra.<name>` column of the
+points table. Unknown fields never enter the curve key: two protocols of one
+path need two `path_id` values.
+
 ## What counts as a gap
 
 A row is accepted only if it is labelled `converged`, has an energy, matches the
@@ -232,8 +237,11 @@ crossing, `relative_to` is `d0_only` and the `d*` fields are null. That is also
 the normal outcome for a path that starts at a relaxed `d = 0`. Bracketing `d*`
 on a pre-loaded path needs points at negative `d`, and its accuracy is set by the
 width of that bracket (0.007 Å off on a 0.1 Å bracket in the synthetic example).
-`d*` comes from the energy
-derivative, not from the grip forces.
+`d*` comes from the energy derivative, not from the grip forces. Where the
+grip-force check ran, `d_star_from_t_gen_a` gives the same crossing in the
+force-derived traction as a diagnostic: that traction exists at interval
+midpoints, and the value is the linear interpolation between two consecutive
+checked intervals.
 
 ## Grip forces
 
