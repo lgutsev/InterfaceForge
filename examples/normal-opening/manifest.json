@@ -1,0 +1,17 @@
+{
+  "schema": "interfaceforge.normal_opening.manifest/1",
+  "description": "Synthetic closed-form curves. Not DFT, not an MLIP.",
+  "points": "points.jsonl",
+  "points_sha256": "29408f24a97f705750a175cb8135b4555f0907d61a45d240632115a80bada122",
+  "interfaceforge_revision": null,
+  "reference_backend": "dft",
+  "area_axis": "c",
+  "require_fmax": true,
+  "tolerances": {
+    "fmax_free_ev_a": 0.02,
+    "failure_traction_fraction": 0.05,
+    "plateau_points": 3,
+    "plateau_energy_j_m2": 0.02,
+    "plateau_min_span_a": 0.5
+  }
+}

@@ -64,6 +64,9 @@ from .mlip_compare import (
     parse_combine_entry,
     prepare_comparison,
 )
+from .normal_opening import analyze_normal_opening
+from .normal_opening import run_summary as normal_opening_summary
+from .normal_opening import write_reports as write_normal_opening_reports
 from .packaging import (
     materialize_dataset,
     pack_campaign,
@@ -444,6 +447,10 @@ def cmd_validate(args: argparse.Namespace) -> int:
         payload = adhesion_from_csv(args.source, args.output, references=references)
     elif args.validation == "separation":
         payload = separation_curve_from_csv(args.source, args.output)
+    elif args.validation == "normal-opening":
+        result = analyze_normal_opening(args.source, strict_revision=args.strict_revision)
+        write_normal_opening_reports(result, args.output, plots=not args.no_plots)
+        payload = normal_opening_summary(result)
     elif args.validation == "separation-energy":
         validation = None
         if args.campaign and Path(args.campaign).is_file():
@@ -1839,6 +1846,24 @@ def build_parser() -> argparse.ArgumentParser:
     separation.add_argument("source")
     separation.add_argument("output")
     separation.set_defaults(func=cmd_validate)
+
+    normal_opening = validation.add_parser(
+        "normal-opening",
+        help="Energy per area, traction, peak and failure opening of constrained opening paths",
+    )
+    normal_opening.add_argument(
+        "source", help="Manifest JSON, or a bare .jsonl points file (defaults, flagged)"
+    )
+    normal_opening.add_argument(
+        "output", help="Directory for normal_opening.{json,md}, the CSV tables and the plots"
+    )
+    normal_opening.add_argument("--no-plots", action="store_true", help="Skip the matplotlib figures")
+    normal_opening.add_argument(
+        "--strict-revision",
+        action="store_true",
+        help="Fail unless the running checkout is clean and matches the manifest's interfaceforge_revision",
+    )
+    normal_opening.set_defaults(func=cmd_validate)
 
     separation_energy_parser = validation.add_parser(
         "separation-energy",

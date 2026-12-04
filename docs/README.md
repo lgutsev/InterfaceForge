@@ -50,6 +50,7 @@ For mapped collections spanning unrelated VASP roots, see the
 | [Interface energy](interface-energy.md) | Work of adhesion and literature/reference comparison |
 | [Excess-temperature audit](excess-temperature.md) | `iface audit excess-temperature`: one-temperature check and equipartition sanity check for bulk-referenced interface excesses |
 | [Separation energy](separation-energy.md) | Cleavage/separation calculations and DFT-versus-MLIP comparison |
+| [Normal-opening analysis](normal-opening.md) | `iface validate normal-opening`: energy per area, traction, peak and failure opening of a constrained opening path, per backend and committee member |
 | [Swap Monte Carlo](swap-mc.md) | Fixed-composition N/O ordering search over MLIP-relaxed interfaces, plus the VASP ordering benchmark that verifies it (after PAIPAI) |
 | [Stratified validation](stratified-validation.md) | Errors by geometry class, temperature, coordination, and other physical groups |
 | [Reactive surfaces](reactive-surfaces.md) | AFM-compatible cells, hydroxylation, proton transfer, phosphonate docking, export, and audit |
