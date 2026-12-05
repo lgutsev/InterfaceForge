@@ -280,7 +280,39 @@ relaxed.
   `(xx, yy, zz, yz, xz, xy)`. Confirm the sign once on a real OUTCAR: a cell
   under tension along `z` should print a negative `ZZ`.
 
-Each smooth interval evaluates `dE` with the forces of its two end points,
+**At the points.** Where a smooth segment of an `own_path` curve carries grips
+and cells (and, for a changing cell, stress and force moments), every point
+also gets `force_traction_gpa`: the relation above evaluated with that point's
+own forces and the rate of change of the cell and grip displacements with `d`.
+The rates are finite differences of the supplied kinematics over the segment,
+exact for a path that is linear in `d`. This traction needs no energy
+difference, so it does not smear a sharp feature the way a three-point energy
+stencil does. The peak record carries `largest_force_traction_gpa`, its opening
+and the accepted openings on either side. The resolved `peak_traction_gpa`
+stays energy-derived; which of the two a campaign judges is the campaign's
+choice.
+
+**Reading a disagreement.** The trapezoid of two end-point forces is exact
+only where the traction is linear across the interval, so a wide interval over
+the peak or the snap can disagree with nothing wrong in the construction. Each
+disagreeing interval is therefore labelled. It is `spans_failure_or_curvature`
+if it overlaps the failure interval, if it touches the point with the largest
+force-derived traction (the traction turns over somewhere next to that point),
+or if its secant traction lies between the force tractions at its two end
+points (within the absolute tolerance): any monotone traction between those
+values could give that secant. Failing that, it is `flat_energy_small_traction` if the
+energy change over the interval is below `force_flat_energy_j_m2` (0.02 J/m²)
+and the force traction is below `force_flat_traction_gpa` (0.5 GPa): a small
+steady force where the energy is flat, as on a separated plateau. Residual
+forces on the relaxed atoms, which the relation leaves out, would look like
+this, but the label names what is observed and not its cause; it raises
+`grip_force_small_on_flat_energy`. Otherwise it is `unexplained`. Only unexplained intervals raise
+`grip_force_disagrees_with_energy_slope`; the others raise
+`grip_force_disagreement_spans_failure_or_curvature`. The label is a reading
+aid. It does not show that the forces are right, only that the disagreement
+does not show they are wrong.
+
+**Between the points.** Each smooth interval evaluates `dE` with the forces of its two end points,
 averages them (trapezoid), divides by `n·A·Δd` and compares with the secant
 energy slope. Statuses: `agree`, `disagree`, `no_grip_forces`,
 `not_applicable_reference_geometry`, `not_applicable_abrupt_interval`,

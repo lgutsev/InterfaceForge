@@ -72,6 +72,10 @@ DEFAULT_TOLERANCES: dict[str, float] = {
     # Grip-force / energy-slope agreement: |dT| <= max(abs, rel * |T_energy|).
     "force_slope_abs_gpa": 0.1,
     "force_slope_rel": 0.05,
+    # A disagreeing interval whose energy change and force traction are both below these is
+    # labelled flat_energy_small_traction instead of unexplained.
+    "force_flat_energy_j_m2": 0.02,
+    "force_flat_traction_gpa": 0.5,
 }
 
 CONVENTIONS: dict[str, str] = {
@@ -509,6 +513,50 @@ def _force_check(
     }
 
 
+def _node_force_tractions(
+    rows: Sequence[Mapping[str, Any]],
+    segment: Sequence[int],
+    denominator: float,
+    tolerances: Mapping[str, float],
+) -> list[float | None]:
+    """Force-derived traction dE/dd / (n A) at each point of one smooth segment.
+
+    The rates of the cell and of the grip displacements with opening are finite differences of
+    the supplied kinematics over the segment, so they are exact for a path that is linear in d.
+    """
+
+    none: list[float | None] = [None] * len(segment)
+    members = [rows[index] for index in segment]
+    if len(members) < 2 or any(
+        row["grips"] is None or row["cell_a"] is None or row["geometry_source"] != "own_path" for row in members
+    ):
+        return none
+    ids = [grip["id"] for grip in members[0]["grips"]]
+    if any({grip["id"] for grip in row["grips"]} != set(ids) for row in members):
+        return none
+    order = 2 if len(members) >= 3 else 1
+    openings = np.array([row["opening_per_plane_a"] for row in members])
+    cell_rate = np.gradient(np.array([row["cell_a"] for row in members]), openings, axis=0, edge_order=order)
+    grip_rate = {
+        name: np.gradient(
+            np.array([next(g for g in row["grips"] if g["id"] == name)["displacement_a"] for row in members]),
+            openings, axis=0, edge_order=order,
+        )
+        for name in ids
+    }
+    values: list[float | None] = []
+    for position, row in enumerate(members):
+        rate: np.ndarray | None = cell_rate[position]
+        if float(np.max(np.abs(rate))) <= tolerances["cell_abs_a"]:
+            rate = None
+        elif row["stress_kbar"] is None or any(grip["force_moment_ev"] is None for grip in row["grips"]):
+            values.append(None)
+            continue
+        slope = _virtual_work_term(row, rate, {name: grip_rate[name][position] for name in ids})
+        values.append(slope / denominator)
+    return values
+
+
 def _point_record(row: Mapping[str, Any]) -> dict[str, Any]:
     return {
         "path_id": row["path_id"],
@@ -536,6 +584,8 @@ def _point_record(row: Mapping[str, Any]) -> dict[str, Any]:
         "traction_ev_a3": None,
         "traction_gpa": None,
         "traction_stencil": "none",
+        "force_traction_ev_a3": None,
+        "force_traction_gpa": None,
         "flags": [],
         "failure_site": row["failure_site"],
         "structure_ref": row["structure_ref"],
@@ -778,14 +828,23 @@ def analyze_curve(
             if math.isfinite(float(slope)):
                 points[index]["traction_ev_a3"] = float(slope)
                 points[index]["traction_gpa"] = float(slope) * EV_A3_TO_GPA
+        for index, value in zip(segment, _node_force_tractions(rows, segment, denominator, tol), strict=True):
+            if value is not None:
+                points[index]["force_traction_ev_a3"] = value
+                points[index]["force_traction_gpa"] = value * EV_A3_TO_GPA
 
     curve["peak"] = _peak(rows, points, accepted, segments, abrupt_after, intervals)
     curve["zero_traction"] = _zero_traction(rows, points, segments, curve["peak"], zero_index, intervals)
     curve["failure"] = _failure(rows, points, accepted, curve, tol, fraction_source)
     curve["work_of_separation"] = _work_of_separation(rows, points, accepted, tol, curve["zero_traction"])
+    _label_force_disagreements(rows, points, intervals, curve["failure"], curve["peak"], tol)
     curve["force_check"] = _force_summary(intervals)
-    if curve["force_check"]["disagree"]:
+    if curve["force_check"]["disagree_unexplained"]:
         flags.append("grip_force_disagrees_with_energy_slope")
+    if curve["force_check"]["disagree_spans_failure_or_curvature"]:
+        flags.append("grip_force_disagreement_spans_failure_or_curvature")
+    if curve["force_check"]["disagree_flat_energy_small_traction"]:
+        flags.append("grip_force_small_on_flat_energy")
     if not curve["peak"]["resolved"]:
         flags.append("peak_unresolved")
     if not curve["work_of_separation"]["reported"]:
@@ -816,12 +875,31 @@ def _peak(
         "largest_sampled_point_id": None,
         "largest_secant_traction_gpa": None,
         "largest_secant_interval_a": None,
+        # Largest force-derived node traction and the accepted openings on either side of it.
+        "largest_force_traction_gpa": None,
+        "largest_force_traction_opening_a": None,
+        "largest_force_traction_point_id": None,
+        "largest_force_traction_neighbours_a": None,
         "gaps_present": not all(accepted),
     }
     if intervals:
         steepest = max(intervals, key=lambda item: item["secant_traction_ev_a3"])
         result["largest_secant_traction_gpa"] = steepest["secant_traction_gpa"]
         result["largest_secant_interval_a"] = steepest["opening_a"]
+    forced = [index for index, point in enumerate(points) if point["force_traction_gpa"] is not None]
+    if forced:
+        best = max(forced, key=lambda index: points[index]["force_traction_gpa"])
+        before = [index for index in range(best) if accepted[index]]
+        after = [index for index in range(best + 1, len(rows)) if accepted[index]]
+        result.update(
+            largest_force_traction_gpa=points[best]["force_traction_gpa"],
+            largest_force_traction_opening_a=rows[best]["opening_per_plane_a"],
+            largest_force_traction_point_id=rows[best]["point_id"],
+            largest_force_traction_neighbours_a=[
+                rows[before[-1]]["opening_per_plane_a"] if before else None,
+                rows[after[0]]["opening_per_plane_a"] if after else None,
+            ],
+        )
     candidates = [index for index, point in enumerate(points) if point["traction_ev_a3"] is not None]
     if not candidates:
         result["reason"] = "no_traction"
@@ -1078,12 +1156,62 @@ def _work_of_separation(
     return result
 
 
+def _label_force_disagreements(
+    rows: Sequence[Mapping[str, Any]],
+    points: Sequence[Mapping[str, Any]],
+    intervals: Sequence[dict[str, Any]],
+    failure: Mapping[str, Any],
+    peak: Mapping[str, Any],
+    tolerances: Mapping[str, float],
+) -> None:
+    """Say whether a disagreeing interval can be explained by the traction varying across it.
+
+    The trapezoid of the two end-point forces is exact only for a traction that is linear over the
+    interval. A secant that lies between the two end-point force tractions is what any monotone
+    traction between them could give, so such an interval is labelled
+    ``spans_failure_or_curvature``. So are the failure interval and the two intervals next to the
+    largest force-derived node traction, where the traction turns over between the points. Any
+    other disagreement is ``unexplained``, unless both the energy change over the interval and
+    the force traction are small (``flat_energy_small_traction``): a small steady force with no
+    energy slope, as residual forces on relaxed atoms would give. That label names what is
+    observed, not its cause.
+    """
+
+    index_of = {row["point_id"]: index for index, row in enumerate(rows)}
+    failing = failure.get("opening_a") if failure.get("resolved") else None
+    slack = tolerances["force_slope_abs_gpa"]
+    for item in intervals:
+        check = item["force_check"]
+        if check.get("status") != "disagree":
+            continue
+        ends = [
+            points[index_of[item[key]]]["force_traction_gpa"] for key in ("from_point_id", "to_point_id")
+        ]
+        low, high = item["opening_a"]
+        spans = failing is not None and low < failing[1] and high > failing[0]
+        top = peak.get("largest_force_traction_point_id")
+        spans = spans or (top is not None and top in (item["from_point_id"], item["to_point_id"]))
+        if not spans and None not in ends:
+            spans = min(ends) - slack <= item["secant_traction_gpa"] <= max(ends) + slack
+        flat = (
+            abs(item["secant_traction_ev_a3"]) * (high - low) * EV_A2_TO_J_M2 < tolerances["force_flat_energy_j_m2"]
+            and abs(check["force_traction_gpa"]) < tolerances["force_flat_traction_gpa"]
+        )
+        check["disagreement"] = (
+            "spans_failure_or_curvature" if spans else "flat_energy_small_traction" if flat else "unexplained"
+        )
+        check["end_point_force_tractions_gpa"] = ends
+
+
 def _force_summary(intervals: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     counts: dict[str, int] = {}
+    labels: dict[str, int] = {}
     differences: list[float] = []
     for item in intervals:
         check = item["force_check"]
         counts[check["status"]] = counts.get(check["status"], 0) + 1
+        if "disagreement" in check:
+            labels[check["disagreement"]] = labels.get(check["disagreement"], 0) + 1
         if "difference_gpa" in check:
             differences.append(check["difference_gpa"])
     return {
@@ -1091,6 +1219,9 @@ def _force_summary(intervals: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         "intervals_checked": len(differences),
         "agree": counts.get("agree", 0),
         "disagree": counts.get("disagree", 0),
+        "disagree_spans_failure_or_curvature": labels.get("spans_failure_or_curvature", 0),
+        "disagree_flat_energy_small_traction": labels.get("flat_energy_small_traction", 0),
+        "disagree_unexplained": labels.get("unexplained", 0),
         "max_abs_difference_gpa": max((abs(value) for value in differences), default=None),
         "rms_difference_gpa": float(np.sqrt(np.mean(np.square(differences)))) if differences else None,
     }
@@ -1397,14 +1528,16 @@ _POINT_FIELDS = (
     "start_from", "opening_per_plane_a", "grip_displacement_a", "measured_local_opening_a",
     "n_active_planes", "area_a2", "energy_ev", "convergence", "fmax_free_ev_a", "ionic_steps",
     "accepted", "gap_reason", "segment", "delta_energy_ev", "energy_ev_a2", "energy_j_m2",
-    "traction_ev_a3", "traction_gpa", "traction_stencil", "flags", "failure_site", "structure_ref",
+    "traction_ev_a3", "traction_gpa", "traction_stencil", "force_traction_ev_a3", "force_traction_gpa",
+    "flags", "failure_site", "structure_ref",
 )
 
 _CURVE_FIELDS = (
     "path_id", "backend", "member_id", "geometry_source", "status", "n_active_planes", "area_a2",
     "zero_point_id", "points", "accepted_points", "peak_resolved", "peak_reason", "peak_traction_gpa",
     "peak_opening_a", "peak_bracket_lower_a", "peak_bracket_upper_a", "largest_sampled_traction_gpa",
-    "largest_sampled_opening_a", "largest_secant_traction_gpa", "failure_resolved", "failure_criterion",
+    "largest_sampled_opening_a", "largest_secant_traction_gpa", "largest_force_traction_gpa",
+    "largest_force_traction_opening_a", "failure_resolved", "failure_criterion",
     "failure_reason",
     "failure_opening_lower_a", "failure_opening_upper_a", "failure_local_opening_lower_a",
     "failure_local_opening_upper_a", "failure_site", "traction_at_zero_opening_gpa", "d_star_a", "d_star_from_t_gen_a",
@@ -1412,6 +1545,7 @@ _CURVE_FIELDS = (
     "energy_at_largest_gap_j_m2", "energy_at_largest_gap_from_d_star_j_m2",
     "largest_completed_opening_a", "work_of_separation_reason",
     "abrupt_changes", "force_intervals_checked", "force_intervals_disagree",
+    "force_intervals_disagree_unexplained",
     "force_max_abs_difference_gpa", "flags",
 )
 
@@ -1465,6 +1599,8 @@ def curve_summary_row(curve: Mapping[str, Any]) -> dict[str, Any]:
         largest_sampled_traction_gpa=peak["largest_sampled_traction_gpa"],
         largest_sampled_opening_a=peak["largest_sampled_opening_a"],
         largest_secant_traction_gpa=peak["largest_secant_traction_gpa"],
+        largest_force_traction_gpa=peak["largest_force_traction_gpa"],
+        largest_force_traction_opening_a=peak["largest_force_traction_opening_a"],
         failure_resolved=failure["resolved"],
         failure_criterion=failure["criterion"],
         failure_reason=failure["reason"],
@@ -1485,6 +1621,7 @@ def curve_summary_row(curve: Mapping[str, Any]) -> dict[str, Any]:
         work_of_separation_reason=work["reason"],
         force_intervals_checked=force["intervals_checked"],
         force_intervals_disagree=force["disagree"],
+        force_intervals_disagree_unexplained=force["disagree_unexplained"],
         force_max_abs_difference_gpa=force["max_abs_difference_gpa"],
     )
     return row

@@ -343,8 +343,8 @@ class GripForceTests(unittest.TestCase):
     def test_fixed_cell_grip_forces_agree_and_wrong_sign_is_flagged(self) -> None:
         openings = [0.0, 0.05, 0.12, 0.2, 0.3, 0.4, 0.55, 0.7, 0.8, 0.9, 1.05, 1.2]
 
-        def rows_with(sign: float):
-            rows = make_rows(openings, uber)
+        def rows_with(sign: float, grid=openings):
+            rows = make_rows(grid, uber)
             for row in rows:
                 d = row["opening_per_plane_a"]
                 row["cell_a"] = CELL.tolist()  # vacuum cell: fixed along the path
@@ -363,6 +363,21 @@ class GripForceTests(unittest.TestCase):
         bad = curve_of(rows_with(-1.0))
         self.assertGreater(bad["force_check"]["disagree"], 0)
         self.assertIn("grip_force_disagrees_with_energy_slope", bad["flags"])
+        # Intervals next to the largest force traction are never blamed; the rest of a wrong-sign path is.
+        self.assertGreaterEqual(bad["force_check"]["disagree_unexplained"], bad["force_check"]["disagree"] - 2)
+        # Correct forces on a grid too coarse for the trapezoid: the disagreement is labelled, not blamed.
+        coarse = curve_of(rows_with(1.0, [0.0, 0.5, 1.1, 2.0, 3.5, 6.0]))
+        self.assertGreater(coarse["force_check"]["disagree"], 0)
+        self.assertEqual(coarse["force_check"]["disagree_unexplained"], 0)
+        self.assertNotIn("grip_force_disagrees_with_energy_slope", coarse["flags"])
+        self.assertIn("grip_force_disagreement_spans_failure_or_curvature", coarse["flags"])
+        # A small steady force on the flat tail gets its own label, not "unexplained".
+        tail = rows_with(1.0, [*openings, 6.0, 7.0, 8.0])
+        for row in tail[-3:]:
+            row["grips"][0]["force_ev_a"][2] -= AREA * 0.2 / 160.2176634
+        tail_curve = curve_of(tail)
+        self.assertEqual(tail_curve["force_check"]["disagree_flat_energy_small_traction"], 2)
+        self.assertIn("grip_force_small_on_flat_energy", tail_curve["flags"])
 
     @staticmethod
     def _two_seam_rows(openings, *, with_stress=True, freeze_cell=False):
@@ -430,6 +445,16 @@ class GripForceTests(unittest.TestCase):
         self.assertEqual(curve["force_check"]["status_counts"], {"agree": len(openings) - 1})
         self.assertEqual(curve["intervals"][0]["force_check"]["relation"], "variable_cell")
         self.assertLess(curve["force_check"]["max_abs_difference_gpa"], 0.05)
+        # Force-derived node tractions are exact for this model: dE/dd = phi'(r1) v1z / r1.
+        v1_0, area = np.array([0.2, 0.1, 2.0]), 9.0
+        r0 = float(np.linalg.norm(v1_0))
+        for point in curve["points"]:
+            r1 = float(np.linalg.norm(v1_0 + np.array([0.0, 0.0, point["opening_per_plane_a"]])))
+            exact = 2 * (1 - math.exp(-(r1 - r0))) * math.exp(-(r1 - r0)) * (2.0 + point["opening_per_plane_a"]) / r1
+            self.assertAlmostEqual(point["force_traction_ev_a3"], exact / area, places=9)
+        best = max(curve["points"], key=lambda point: point["force_traction_gpa"])
+        self.assertEqual(curve["peak"]["largest_force_traction_point_id"], best["point_id"])
+        self.assertAlmostEqual(curve["peak"]["largest_force_traction_gpa"], best["force_traction_gpa"])
         # The path starts at the zero-traction opening, so d_star is not bracketed ...
         self.assertIsNone(curve["zero_traction"]["d_star_a"])
         self.assertIsNone(curve["zero_traction"]["d_star_from_t_gen_a"])
@@ -440,6 +465,7 @@ class GripForceTests(unittest.TestCase):
         self.assertAlmostEqual(wider["zero_traction"]["d_star_from_t_gen_a"], 0.0, delta=0.005)
         # Without the stress the check is declined, not run with the fixed-cell formula.
         declined = curve_of(self._two_seam_rows(openings, with_stress=False))
+        self.assertTrue(all(point["force_traction_gpa"] is None for point in declined["points"]))
         self.assertEqual(
             declined["force_check"]["status_counts"],
             {"not_applicable_variable_cell_needs_stress_and_force_moments": len(openings) - 1},
