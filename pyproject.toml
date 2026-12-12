@@ -47,6 +47,8 @@ report = ["matplotlib>=3.7", "openpyxl>=3.1"]
 ai2kit = ["ai2-kit==1.0.9", "oh-my-batch==0.7.2", "ase>=3.23"]
 intermat = ["intermat>=2024.3.24", "spglib>=2.0"]
 regfgw = ["regfgw"]
+# MACE-Field installs the `mace` namespace: use an isolated env, never with mace-roi/mace-torch.
+mace-field = ["ase>=3.23", "mace-field-torch==1.1.0", "e3nn==0.4.4"]
 phases = ["pymatgen>=2024.1.1", "scipy>=1.11"]
 phases-mp = ["pymatgen>=2024.1.1", "mp-api>=0.41", "scipy>=1.11"]
 dev = ["ase>=3.23", "matplotlib>=3.7", "pymatgen>=2024.1.1", "scipy>=1.11", "pytest>=8", "ruff>=0.6"]
@@ -68,6 +70,7 @@ iface-leaf-audit = "interfaceforge.leaf_audit:main"
 iface-mapped-collect = "interfaceforge.mapped_collect:main"
 iface-source-audit = "interfaceforge.source_audit:main"
 iface-rescue-prepare = "interfaceforge.rescue_prepare:main"
+iface-mace-field = "interfaceforge.mace_field:main"
 
 [project.urls]
 Homepage = "https://github.com/lgutsev/InterfaceForge"

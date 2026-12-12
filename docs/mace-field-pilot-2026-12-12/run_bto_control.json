@@ -1,0 +1,82 @@
+{
+  "stage": "evaluate",
+  "run_id": "bto_control-fp64-cpu-2026-12-12",
+  "model": "bto_control",
+  "model_sha256": "1c81170725eba2ce26524a9120ab41d273a547651f53473a80949ac22b91c21d",
+  "model_entry": {
+    "role": "positive_control",
+    "model_type": "MACEField",
+    "path": "D:\\MLIP_Foundational_Models\\mace-field\\MACE-field-BaTiO3.model",
+    "sha256": "1c81170725eba2ce26524a9120ab41d273a547651f53473a80949ac22b91c21d",
+    "head": null,
+    "api": "legacy-v1.0",
+    "species": [
+      "Ba",
+      "Ti",
+      "O"
+    ],
+    "release": {
+      "repo": "mdi-group/mace-field",
+      "tag": "v1.0",
+      "license": "MIT",
+      "asset_url": "https://github.com/mdi-group/mace-field/releases/download/v1.0/MACE-field-BaTiO3.model"
+    },
+    "training_overlap": "trained on Allegro-pol 300 K tetragonal BaTiO3 MD (zero-field labels only); the mp-5986 control geometry is in-domain, not unseen chemistry"
+  },
+  "model_card": {
+    "class": "ScaleShiftFieldMACE",
+    "api": "legacy-v1.0",
+    "atomic_numbers": [
+      8,
+      22,
+      56
+    ],
+    "r_max": 5.0,
+    "num_interactions": 2,
+    "heads": [
+      "Default"
+    ],
+    "selected_head": "Default",
+    "stored_dtype": "float64",
+    "evaluation_dtype": "float64",
+    "dtype_note": null,
+    "field_modules": [
+      "field_feats",
+      "field_linear"
+    ],
+    "n_field_couplings": 1,
+    "field_coupling": "node_feats -= field_linear(field_feats(node_feats, E)) after each interaction except the last (upstream)",
+    "hidden_irreps": "64x0e+64x1o",
+    "symmetrix_precheck": {
+      "compatible_by_precheck": true,
+      "problems": [],
+      "note": "precheck only; run symmetrix.extract_mace_field.extract_mace_field_data for the real test"
+    }
+  },
+  "backend": "mace-field-legacy-v1.0",
+  "dtype": "float64",
+  "device": "cpu",
+  "n_records": 33,
+  "wall_seconds": 77.16178029996809,
+  "plan_sha256": "f63b07313b2e5787af40f08b6678d67c7b0a993ea8ed8bbf9519c48b41093db8",
+  "environment": {
+    "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "versions": {
+      "mace-field-torch": null,
+      "mace-torch": "0.3.13",
+      "torch": "2.6.0+cpu",
+      "e3nn": "0.4.4",
+      "ase": "3.25.0",
+      "numpy": "2.2.6"
+    },
+    "threads": {
+      "torch_threads": 24
+    }
+  },
+  "note": "timings include diagnostics and are not a benchmark",
+  "frames_sha256": "c9e9dea50dd7bf02021363c36687fb13cc8c77306cf85efbfec9f34dc31cbf14",
+  "notes": [
+    "frames_sha256 back-filled 2026-12-12 after verifying prep/frames.jsonl is byte-identical to the prep this run used (prep_v1_superseded)"
+  ]
+}

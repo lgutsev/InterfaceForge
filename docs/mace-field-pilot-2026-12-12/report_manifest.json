@@ -1,0 +1,15 @@
+{
+  "stage": "report",
+  "compare_manifest_sha256": "39b496b4c82b117482d88873a0bd67192263f36ef19b2f5815f40bf20368be0e",
+  "figure": "field_response.png",
+  "files": {
+    "field_response.png": {
+      "sha256": "75c9ceaad5e09269d6dd80233bd62c0e17dc997eaa39fc83468353234eae7c4b",
+      "bytes": 107219
+    },
+    "report.md": {
+      "sha256": "a4f2ab1f0ca9ca4390328a6de51df663443603924c2438fa64c4287699ea47e0",
+      "bytes": 1049
+    }
+  }
+}

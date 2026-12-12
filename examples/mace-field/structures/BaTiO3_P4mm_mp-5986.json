@@ -1,0 +1,70 @@
+{
+ "source": {
+  "database": "Materials Project",
+  "material_id": "mp-5986",
+  "database_version": "2026.09.28",
+  "retrieved": "2026-12-12",
+  "license": "CC-BY-4.0 (Materials Project data)",
+  "spacegroup_reported": "P4mm",
+  "e_above_hull_eV_per_atom": 0.0019565740000011544,
+  "band_gap_eV_PBE": 1.7236999999999996,
+  "theoretical": false,
+  "relaxation": "MP GGA/PBE relaxed cell and positions; not re-relaxed with the InterfaceForge DFT protocol"
+ },
+ "cell": [
+  [
+   3.99037921,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   3.99037921,
+   -0.0
+  ],
+  [
+   0.0,
+   0.0,
+   4.10265539
+  ]
+ ],
+ "species": [
+  "Ba",
+  "Ti",
+  "O",
+  "O",
+  "O"
+ ],
+ "fractional": [
+  [
+   0.5,
+   0.5,
+   0.58254146
+  ],
+  [
+   -0.0,
+   -0.0,
+   0.1000427
+  ],
+  [
+   -0.0,
+   0.5,
+   0.06422054
+  ],
+  [
+   0.5,
+   -0.0,
+   0.06422054
+  ],
+  [
+   0.0,
+   0.0,
+   0.54897175
+  ]
+ ],
+ "pbc": [
+  true,
+  true,
+  true
+ ]
+}
