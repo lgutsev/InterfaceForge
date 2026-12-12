@@ -1,0 +1,105 @@
+# iface-mace-field example profile: BaTiO3 positive control + HfO2 baseline screen.
+# Paths may use environment variables; nothing is downloaded or submitted.
+schema: interfaceforge.mace_field_profile.v1
+name: hafnia-bto-pilot-2026-12
+
+environment:
+  # Isolated env with mace-field-torch (it installs the `mace` namespace; never
+  # share an env with mace-torch).  See docs/mace-field.md.
+  python: ${MACE_FIELD_PYTHON}
+
+dtype: float64
+
+models:
+  bto_control:
+    role: positive_control
+    model_type: MACEField
+    path: ${MACE_FIELD_MODELS}/MACE-field-BaTiO3.model
+    sha256: 1c81170725eba2ce26524a9120ab41d273a547651f53473a80949ac22b91c21d
+    head: null
+    # Pickled with the v1.0 tag code (class ScaleShiftFieldMACE); mace-field-torch 1.1.0
+    # cannot unpickle it.  Evaluate in an env with mdi-group/mace-field@v1.0
+    # (0886c7f10b..., distribution name mace-torch 0.3.13).  No stress output.
+    api: legacy-v1.0
+    species: [Ba, Ti, O]
+    release: {repo: mdi-group/mace-field, tag: v1.0, license: MIT,
+              asset_url: "https://github.com/mdi-group/mace-field/releases/download/v1.0/MACE-field-BaTiO3.model"}
+    training_overlap: >-
+      trained on Allegro-pol 300 K tetragonal BaTiO3 MD (zero-field labels only);
+      the mp-5986 control geometry is in-domain, not unseen chemistry
+  mh0_dielectric:
+    role: hafnia_baseline
+    model_type: MACEField
+    path: ${MACE_FIELD_MODELS}/MACEField-MH-0-omat-dielectric.model
+    sha256: f92e043aaf2cd8879919db8452503553fe7b608cb749d8d169dd96d4aa094aa2
+    head: mp-dielectric
+    species: [Hf, O]
+    release: {repo: mdi-group/mace-field, tag: 1.0.2, license: MIT,
+              asset_url: "https://github.com/mdi-group/mace-field/releases/download/1.0.2/MACEField-MH-0-omat-dielectric.model"}
+    training_overlap: >-
+      UNKNOWN: MP DFPT dielectric (~6k materials) and OMat replay may contain HfO2
+      polymorphs; evaluation without further fitting is not proof of unseen chemistry
+  mh0_ferroelectric:
+    role: hafnia_baseline_alt_head
+    model_type: MACEField
+    path: ${MACE_FIELD_MODELS}/MACEField-MH-0-omat-dielectric.model
+    sha256: f92e043aaf2cd8879919db8452503553fe7b608cb749d8d169dd96d4aa094aa2
+    head: mp-ferroelectric
+    tasks_of: mh0_dielectric
+    species: [Hf, O]
+    release: {repo: mdi-group/mace-field, tag: 1.0.2, license: MIT}
+    training_overlap: UNKNOWN (MPContribs ferroelectric Berry-phase pairs may include HfO2)
+  mh0_pt_head:
+    role: hafnia_head_comparison
+    model_type: MACEField
+    path: ${MACE_FIELD_MODELS}/MACEField-MH-0-omat-dielectric.model
+    sha256: f92e043aaf2cd8879919db8452503553fe7b608cb749d8d169dd96d4aa094aa2
+    head: pt_head
+    tasks_of: mh0_dielectric
+    species: [Hf, O]
+    release: {repo: mdi-group/mace-field, tag: 1.0.2, license: MIT}
+    training_overlap: UNKNOWN (OMat-PBE replay pseudolabels)
+
+# 0.001 and 0.003 V/Å = 0.1 and 0.3 MV/cm.  Not the upstream timing field.
+fields_V_per_A: [0.001, 0.003]
+
+checks:
+  fd_field_V_per_A: 0.001
+  fd_field_steps_V_per_A: [0.03, 0.01, 0.003, 0.001, 0.0003]
+  fd_displacement_steps_A: [0.01, 0.003, 0.001, 0.0003]
+  cache_field_V_per_A: 0.003
+
+systems:
+  - id: BTO_P4mm
+    model: bto_control
+    phase: P4mm
+    structure: structures/BaTiO3_P4mm_mp-5986.json
+    polar_axis: auto
+    displacements: [{amplitude_A: 0.02, seed: 1}]
+    replicate: [1, 1, 2]
+    cartesian_axes: true
+    extra_field_directions: {nonaxial: [1, 2, 3]}
+  - id: HfO2_Pca21
+    model: mh0_dielectric
+    phase: Pca21
+    structure: structures/HfO2_Pca21_mp-685097.json
+    polar_axis: auto
+    displacements: [{amplitude_A: 0.02, seed: 7}]
+    replicate: [1, 1, 2]
+    cartesian_axes: true
+    extra_field_directions: {nonaxial: [1, 2, 3]}
+  - id: HfO2_P21c
+    model: mh0_dielectric
+    phase: P21/c
+    structure: structures/HfO2_P21c_mp-352.json
+    polar_axis: b        # centrosymmetric: field along the unique axis b
+    displacements: [{amplitude_A: 0.02, seed: 7}]
+  - id: HfO2_P42nmc
+    model: mh0_dielectric
+    phase: P4_2/nmc
+    structure: structures/HfO2_P42nmc_mp-1018721.json
+    polar_axis: c        # centrosymmetric: field along the tetragonal c axis
+    displacements: [{amplitude_A: 0.02, seed: 7}]
+
+dft_reference:
+  systems: [HfO2_Pca21, HfO2_P21c, HfO2_P42nmc]

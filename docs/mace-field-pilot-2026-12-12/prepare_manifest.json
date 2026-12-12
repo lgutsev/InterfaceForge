@@ -1,0 +1,237 @@
+{
+  "stage": "prepare",
+  "created": "2026-12-12T14:10:11",
+  "interfaceforge": "ee2557ef42030c8980b2c2c922e3fb1aa98bae92",
+  "dry_run": true,
+  "files": {
+    "dft_plan/jobs/p0_HfO2_Pca21__d7_field_E+0.0000_+0.0010_+0.0000/INCAR": {
+      "sha256": "5258d5a7f6b03b1cc5bd79dedcf142ddae0b3bb1e3eb852a0547059e7f5c2106",
+      "bytes": 439
+    },
+    "dft_plan/jobs/p0_HfO2_Pca21__d7_field_E+0.0000_+0.0010_+0.0000/POSCAR": {
+      "sha256": "da57e6913dda2bb61e6d05dfba7ad50ca63193955d336a22dfeb838ab01b1826",
+      "bytes": 733
+    },
+    "dft_plan/jobs/p1_HfO2_Pca21__d7_field_E+0.0000_+0.0010_+0.0000/INCAR": {
+      "sha256": "5258d5a7f6b03b1cc5bd79dedcf142ddae0b3bb1e3eb852a0547059e7f5c2106",
+      "bytes": 439
+    },
+    "dft_plan/jobs/p1_HfO2_Pca21__d7_field_E+0.0000_+0.0010_+0.0000/POSCAR": {
+      "sha256": "da57e6913dda2bb61e6d05dfba7ad50ca63193955d336a22dfeb838ab01b1826",
+      "bytes": 733
+    },
+    "dft_plan/jobs/p1_HfO2_Pca21__d7_field_E+0.0000_-0.0010_+0.0000/INCAR": {
+      "sha256": "0e009c7af264974f5fc4c043f00134b11f0c2df45e3f7ec93133f0fd09a0ddaa",
+      "bytes": 440
+    },
+    "dft_plan/jobs/p1_HfO2_Pca21__d7_field_E+0.0000_-0.0010_+0.0000/POSCAR": {
+      "sha256": "da57e6913dda2bb61e6d05dfba7ad50ca63193955d336a22dfeb838ab01b1826",
+      "bytes": 733
+    },
+    "dft_plan/jobs/p1_HfO2_Pca21__d7_field_E0/INCAR": {
+      "sha256": "aeb73fb0b056b2507a8c30b1478c2904137d4f64aa01539abdede5878ad61fe3",
+      "bytes": 323
+    },
+    "dft_plan/jobs/p1_HfO2_Pca21__d7_field_E0/POSCAR": {
+      "sha256": "da57e6913dda2bb61e6d05dfba7ad50ca63193955d336a22dfeb838ab01b1826",
+      "bytes": 733
+    },
+    "dft_plan/jobs/p2_HfO2_Pca21__d7__inv_field_E+0.0000_+0.0010_+0.0000/INCAR": {
+      "sha256": "5258d5a7f6b03b1cc5bd79dedcf142ddae0b3bb1e3eb852a0547059e7f5c2106",
+      "bytes": 439
+    },
+    "dft_plan/jobs/p2_HfO2_Pca21__d7__inv_field_E+0.0000_+0.0010_+0.0000/POSCAR": {
+      "sha256": "a63351765ff0ad4ae685bc0e6b10a3c2fb04725ab9fb6056ecdefa1ca28b56fa",
+      "bytes": 738
+    },
+    "dft_plan/jobs/p2_HfO2_Pca21__d7__inv_field_E+0.0000_-0.0010_+0.0000/INCAR": {
+      "sha256": "0e009c7af264974f5fc4c043f00134b11f0c2df45e3f7ec93133f0fd09a0ddaa",
+      "bytes": 440
+    },
+    "dft_plan/jobs/p2_HfO2_Pca21__d7__inv_field_E+0.0000_-0.0010_+0.0000/POSCAR": {
+      "sha256": "a63351765ff0ad4ae685bc0e6b10a3c2fb04725ab9fb6056ecdefa1ca28b56fa",
+      "bytes": 738
+    },
+    "dft_plan/jobs/p2_HfO2_Pca21__d7__inv_field_E0/INCAR": {
+      "sha256": "974324e37edac57127a146296f04017c0bb6fb37a4ca60f0ee54b7330a9262b2",
+      "bytes": 323
+    },
+    "dft_plan/jobs/p2_HfO2_Pca21__d7__inv_field_E0/POSCAR": {
+      "sha256": "a63351765ff0ad4ae685bc0e6b10a3c2fb04725ab9fb6056ecdefa1ca28b56fa",
+      "bytes": 738
+    },
+    "dft_plan/jobs/p3_HfO2_P21c__d7_field_E+0.0000_+0.0010_+0.0000/INCAR": {
+      "sha256": "5258d5a7f6b03b1cc5bd79dedcf142ddae0b3bb1e3eb852a0547059e7f5c2106",
+      "bytes": 439
+    },
+    "dft_plan/jobs/p3_HfO2_P21c__d7_field_E+0.0000_+0.0010_+0.0000/POSCAR": {
+      "sha256": "efffd8a3d6da8de5fe99608c835b8f1898fde6be9a0e7960535f8b6ead8f4afa",
+      "bytes": 735
+    },
+    "dft_plan/jobs/p3_HfO2_P21c__d7_field_E+0.0000_-0.0010_+0.0000/INCAR": {
+      "sha256": "0e009c7af264974f5fc4c043f00134b11f0c2df45e3f7ec93133f0fd09a0ddaa",
+      "bytes": 440
+    },
+    "dft_plan/jobs/p3_HfO2_P21c__d7_field_E+0.0000_-0.0010_+0.0000/POSCAR": {
+      "sha256": "efffd8a3d6da8de5fe99608c835b8f1898fde6be9a0e7960535f8b6ead8f4afa",
+      "bytes": 735
+    },
+    "dft_plan/jobs/p3_HfO2_P21c__d7_field_E0/INCAR": {
+      "sha256": "aeb73fb0b056b2507a8c30b1478c2904137d4f64aa01539abdede5878ad61fe3",
+      "bytes": 323
+    },
+    "dft_plan/jobs/p3_HfO2_P21c__d7_field_E0/POSCAR": {
+      "sha256": "efffd8a3d6da8de5fe99608c835b8f1898fde6be9a0e7960535f8b6ead8f4afa",
+      "bytes": 735
+    },
+    "dft_plan/jobs/p3_HfO2_P21c_dfpt_E0/INCAR": {
+      "sha256": "dcd13fa4fa604ff0d51432a38ad43d696e5f1f4c450557c14648c587eb910757",
+      "bytes": 322
+    },
+    "dft_plan/jobs/p3_HfO2_P21c_dfpt_E0/POSCAR": {
+      "sha256": "546df5341eafe85ba9eef814276aba30d6fb335e4677873fad08b538b9586706",
+      "bytes": 731
+    },
+    "dft_plan/jobs/p3_HfO2_P42nmc__d7_field_E+0.0000_+0.0000_+0.0010/INCAR": {
+      "sha256": "f3dd73267693fcac205c4f9431d20ba770b45e9aa2b8631c772c1c80f49341a8",
+      "bytes": 439
+    },
+    "dft_plan/jobs/p3_HfO2_P42nmc__d7_field_E+0.0000_+0.0000_+0.0010/POSCAR": {
+      "sha256": "c94be4920d415c5dbfdafa7ff0fb7fbf0a1611905f7edb15ee053bb9f54cefa7",
+      "bytes": 487
+    },
+    "dft_plan/jobs/p3_HfO2_P42nmc__d7_field_E+0.0000_+0.0000_-0.0010/INCAR": {
+      "sha256": "9bab90cc57b8895ed83a1beced8e18f37c8952e75752a0869ff56e26647b8b40",
+      "bytes": 440
+    },
+    "dft_plan/jobs/p3_HfO2_P42nmc__d7_field_E+0.0000_+0.0000_-0.0010/POSCAR": {
+      "sha256": "c94be4920d415c5dbfdafa7ff0fb7fbf0a1611905f7edb15ee053bb9f54cefa7",
+      "bytes": 487
+    },
+    "dft_plan/jobs/p3_HfO2_P42nmc__d7_field_E0/INCAR": {
+      "sha256": "aeb73fb0b056b2507a8c30b1478c2904137d4f64aa01539abdede5878ad61fe3",
+      "bytes": 323
+    },
+    "dft_plan/jobs/p3_HfO2_P42nmc__d7_field_E0/POSCAR": {
+      "sha256": "c94be4920d415c5dbfdafa7ff0fb7fbf0a1611905f7edb15ee053bb9f54cefa7",
+      "bytes": 487
+    },
+    "dft_plan/jobs/p3_HfO2_P42nmc_dfpt_E0/INCAR": {
+      "sha256": "dcd13fa4fa604ff0d51432a38ad43d696e5f1f4c450557c14648c587eb910757",
+      "bytes": 322
+    },
+    "dft_plan/jobs/p3_HfO2_P42nmc_dfpt_E0/POSCAR": {
+      "sha256": "1521ba7e7cc54eb438b024415e0a721cb68b91a05677df45f177118b1681e871",
+      "bytes": 479
+    },
+    "dft_plan/jobs/p3_HfO2_Pca21_dfpt_E0/INCAR": {
+      "sha256": "dcd13fa4fa604ff0d51432a38ad43d696e5f1f4c450557c14648c587eb910757",
+      "bytes": 322
+    },
+    "dft_plan/jobs/p3_HfO2_Pca21_dfpt_E0/POSCAR": {
+      "sha256": "9b389fa15e4316bc291d0b347da9b2ed14a4aa6de6f874a84d42b3b439e9c6ef",
+      "bytes": 729
+    },
+    "dft_plan/jobs/p4_HfO2_P21c__d7_field_E+0.0000_+0.0030_+0.0000/INCAR": {
+      "sha256": "961986a4329c026b578bd06141f2148045e21fe164f224155ed9c63b07c08619",
+      "bytes": 439
+    },
+    "dft_plan/jobs/p4_HfO2_P21c__d7_field_E+0.0000_+0.0030_+0.0000/POSCAR": {
+      "sha256": "efffd8a3d6da8de5fe99608c835b8f1898fde6be9a0e7960535f8b6ead8f4afa",
+      "bytes": 735
+    },
+    "dft_plan/jobs/p4_HfO2_P21c__d7_field_E+0.0000_-0.0030_+0.0000/INCAR": {
+      "sha256": "a954bb98613b8569e1db4b4443d35964bcc1fc02a9cda1a37ffc3dec792d4824",
+      "bytes": 440
+    },
+    "dft_plan/jobs/p4_HfO2_P21c__d7_field_E+0.0000_-0.0030_+0.0000/POSCAR": {
+      "sha256": "efffd8a3d6da8de5fe99608c835b8f1898fde6be9a0e7960535f8b6ead8f4afa",
+      "bytes": 735
+    },
+    "dft_plan/jobs/p4_HfO2_P42nmc__d7_field_E+0.0000_+0.0000_+0.0030/INCAR": {
+      "sha256": "57e4f8a06ab5f2d85141ada2da2afdf101262dd079b127db2edf3f2660e8930a",
+      "bytes": 439
+    },
+    "dft_plan/jobs/p4_HfO2_P42nmc__d7_field_E+0.0000_+0.0000_+0.0030/POSCAR": {
+      "sha256": "c94be4920d415c5dbfdafa7ff0fb7fbf0a1611905f7edb15ee053bb9f54cefa7",
+      "bytes": 487
+    },
+    "dft_plan/jobs/p4_HfO2_P42nmc__d7_field_E+0.0000_+0.0000_-0.0030/INCAR": {
+      "sha256": "29247949ccfe1850aafac75bf963259ade37083d8cd9c43652bb4e54c5e41699",
+      "bytes": 440
+    },
+    "dft_plan/jobs/p4_HfO2_P42nmc__d7_field_E+0.0000_+0.0000_-0.0030/POSCAR": {
+      "sha256": "c94be4920d415c5dbfdafa7ff0fb7fbf0a1611905f7edb15ee053bb9f54cefa7",
+      "bytes": 487
+    },
+    "dft_plan/jobs/p4_HfO2_Pca21__d7_field_E+0.0000_+0.0030_+0.0000/INCAR": {
+      "sha256": "961986a4329c026b578bd06141f2148045e21fe164f224155ed9c63b07c08619",
+      "bytes": 439
+    },
+    "dft_plan/jobs/p4_HfO2_Pca21__d7_field_E+0.0000_+0.0030_+0.0000/POSCAR": {
+      "sha256": "da57e6913dda2bb61e6d05dfba7ad50ca63193955d336a22dfeb838ab01b1826",
+      "bytes": 733
+    },
+    "dft_plan/jobs/p4_HfO2_Pca21__d7_field_E+0.0000_-0.0030_+0.0000/INCAR": {
+      "sha256": "a954bb98613b8569e1db4b4443d35964bcc1fc02a9cda1a37ffc3dec792d4824",
+      "bytes": 440
+    },
+    "dft_plan/jobs/p4_HfO2_Pca21__d7_field_E+0.0000_-0.0030_+0.0000/POSCAR": {
+      "sha256": "da57e6913dda2bb61e6d05dfba7ad50ca63193955d336a22dfeb838ab01b1826",
+      "bytes": 733
+    },
+    "dft_plan/jobs/p5_HfO2_P21c_relax_E0/INCAR": {
+      "sha256": "97d0e0f72dc2c2ee1891e45eb37506458013157a5c476cf8bb9be77dc198e28a",
+      "bytes": 340
+    },
+    "dft_plan/jobs/p5_HfO2_P21c_relax_E0/POSCAR": {
+      "sha256": "546df5341eafe85ba9eef814276aba30d6fb335e4677873fad08b538b9586706",
+      "bytes": 731
+    },
+    "dft_plan/jobs/p5_HfO2_P42nmc_relax_E0/INCAR": {
+      "sha256": "97d0e0f72dc2c2ee1891e45eb37506458013157a5c476cf8bb9be77dc198e28a",
+      "bytes": 340
+    },
+    "dft_plan/jobs/p5_HfO2_P42nmc_relax_E0/POSCAR": {
+      "sha256": "1521ba7e7cc54eb438b024415e0a721cb68b91a05677df45f177118b1681e871",
+      "bytes": 479
+    },
+    "dft_plan/jobs/p5_HfO2_Pca21_relax_E0/INCAR": {
+      "sha256": "97d0e0f72dc2c2ee1891e45eb37506458013157a5c476cf8bb9be77dc198e28a",
+      "bytes": 340
+    },
+    "dft_plan/jobs/p5_HfO2_Pca21_relax_E0/POSCAR": {
+      "sha256": "9b389fa15e4316bc291d0b347da9b2ed14a4aa6de6f874a84d42b3b439e9c6ef",
+      "bytes": 729
+    },
+    "dft_plan/reference_jobs.json": {
+      "sha256": "6fe063df75cbd77a24061e2bf142de3b63d923bdc93bdb244855519e12a8a7c4",
+      "bytes": 55373
+    },
+    "dft_plan/reference_jobs.md": {
+      "sha256": "7fa1905a82c09f6307222cf84f2a80051ca00fb114eb0d2c1140e828568765d0",
+      "bytes": 6662
+    },
+    "frames.jsonl": {
+      "sha256": "c9e9dea50dd7bf02021363c36687fb13cc8c77306cf85efbfec9f34dc31cbf14",
+      "bytes": 24087
+    },
+    "plan.json": {
+      "sha256": "ee15a6b1bd9d67642ea41bf2aeb80cbc40c9bb47052137aea3f7122b6e960455",
+      "bytes": 42364
+    },
+    "profile.yaml": {
+      "sha256": "5faad67fe8e1cd0ceb1c9eef7b3cb9ec8bec5189320dba8dcf0a90e1cbdfdc2e",
+      "bytes": 4248
+    },
+    "resources.json": {
+      "sha256": "5396db1aa050fac5a8cf1262e13044b234d0cf4a2a818351c7e219e4408a61c5",
+      "bytes": 1714
+    }
+  },
+  "n_frames": 14,
+  "n_tasks": 86,
+  "missing_resources": [
+    "environment:python"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "stage": "compare",
+  "runs": [
+    "D:\\MLIP_Work_Folder\\mace_field_pilot_2026-12-12\\run_bto_control_fp64_cpu",
+    "D:\\MLIP_Work_Folder\\mace_field_pilot_2026-12-12\\run_mh0_dielectric_fp64_cpu",
+    "D:\\MLIP_Work_Folder\\mace_field_pilot_2026-12-12\\run_mh0_ferroelectric_fp64_cpu",
+    "D:\\MLIP_Work_Folder\\mace_field_pilot_2026-12-12\\run_mh0_pt_head_fp64_cpu"
+  ],
+  "reference": null,
+  "inputs": {
+    "D:\\MLIP_Work_Folder\\mace_field_pilot_2026-12-12\\run_bto_control_fp64_cpu": {
+      "diagnostics.json": {
+        "sha256": "59936469aba939b9cbe9749cf90d8f765ac422a4d4e4729d3ceb7090fec5058b",
+        "bytes": 9977
+      },
+      "records.jsonl": {
+        "sha256": "2f1fb2d4a9bf72266b27ccab0d251a5f0ce92bceeed2043b64b135f33ac16c3f",
+        "bytes": 183562
+      },
+      "run.json": {
+        "sha256": "1f5d3146af07cc51ed14175f9fa1a5735ae35e9e897ec47e9a6bad4570579c9c",
+        "bytes": 2759
+      }
+    },
+    "D:\\MLIP_Work_Folder\\mace_field_pilot_2026-12-12\\run_mh0_dielectric_fp64_cpu": {
+      "diagnostics.json": {
+        "sha256": "c9793352a946ea646655db1917c35bd5b9d4c00125640edbce6875a49a5bf35a",
+        "bytes": 47978
+      },
+      "records.jsonl": {
+        "sha256": "41b08cc8390926b53edcb7f7370d067f82b38cb50755085174be28a53709743d",
+        "bytes": 464890
+      },
+      "run.json": {
+        "sha256": "c6251aa05c2e14952f045ace429df197888bdd1f39637726d3ca3d40a6926361",
+        "bytes": 3719
+      }
+    },
+    "D:\\MLIP_Work_Folder\\mace_field_pilot_2026-12-12\\run_mh0_ferroelectric_fp64_cpu": {
+      "diagnostics.json": {
+        "sha256": "1934e1293078780a264b1d51c6fcbcb2e5cf07379d943cec6a379c1fca0c646c",
+        "bytes": 47995
+      },
+      "records.jsonl": {
+        "sha256": "07d138e6ba63897558261080de7d40ab1376736c3a011bccc550b50a88f16ba1",
+        "bytes": 462454
+      },
+      "run.json": {
+        "sha256": "61ecc0bfe31678cc5a2c8bbf6218c37862a9f4b3b6dab0aa5dc80be2317137b6",
+        "bytes": 3564
+      }
+    },
+    "D:\\MLIP_Work_Folder\\mace_field_pilot_2026-12-12\\run_mh0_pt_head_fp64_cpu": {
+      "diagnostics.json": {
+        "sha256": "20eadcec5b513da94ce43d239a9d461b03ebfb1356948872c9acfc407cea6bc2",
+        "bytes": 47924
+      },
+      "records.jsonl": {
+        "sha256": "c6a4e960e6ccd255a19d3a39ced87306d1ddd9f28894e36e05d32a6ac18e4228",
+        "bytes": 463293
+      },
+      "run.json": {
+        "sha256": "ef616e5e45e7128c417ec365d0d5b615ac4d3b4d418be2093715e7be8eb85b0a",
+        "bytes": 3341
+      }
+    }
+  },
+  "files": {
+    "matched_frames.csv": {
+      "sha256": "3d9470a91e136b660ba868c07a95a1b8dd0fa02fd45115ac50b9e0ea08e2127f",
+      "bytes": 353228
+    },
+    "metrics.json": {
+      "sha256": "d68937570a11b54d3919920ce6e1f89f98b270e5afbaeb9cd5b8c9e12be86f0f",
+      "bytes": 301107
+    }
+  }
+}

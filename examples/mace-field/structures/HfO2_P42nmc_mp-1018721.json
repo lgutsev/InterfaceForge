@@ -1,0 +1,76 @@
+{
+ "source": {
+  "database": "Materials Project",
+  "material_id": "mp-1018721",
+  "database_version": "2026.09.28",
+  "retrieved": "2026-12-12",
+  "license": "CC-BY-4.0 (Materials Project data)",
+  "spacegroup_reported": "P4_2/nmc",
+  "e_above_hull_eV_per_atom": 0.050883971666667804,
+  "band_gap_eV_PBE": 4.667800000000001,
+  "theoretical": false,
+  "relaxation": "MP GGA/PBE relaxed cell and positions; not re-relaxed with the InterfaceForge DFT protocol"
+ },
+ "cell": [
+  [
+   3.55801933,
+   0.0,
+   -0.0
+  ],
+  [
+   0.0,
+   3.55801933,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   5.17186121
+  ]
+ ],
+ "species": [
+  "Hf",
+  "Hf",
+  "O",
+  "O",
+  "O",
+  "O"
+ ],
+ "fractional": [
+  [
+   0.5,
+   0.5,
+   0.5
+  ],
+  [
+   0.0,
+   -0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.5,
+   0.69720788
+  ],
+  [
+   0.5,
+   -0.0,
+   0.80279212
+  ],
+  [
+   0.5,
+   0.0,
+   0.30279212
+  ],
+  [
+   0.0,
+   0.5,
+   0.19720788
+  ]
+ ],
+ "pbc": [
+  true,
+  true,
+  true
+ ]
+}
