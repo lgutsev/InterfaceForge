@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_utc": "2026-12-24T19:33:10Z",
+  "created_utc": "2026-12-24T19:34:19Z",
   "evidence": "synthetic",
-  "command": "C:\\Users\\lguts\\OneDrive\\Desktop\\Test_Code\\InterfaceForge\\.claude\\worktrees\\reference-physics\\src\\interfaceforge\\__main__.py validate reference-physics C:/Users/lguts/AppData/Local/Temp/claude/s/288212753518/scratchpad/fx2/config.yaml --out examples/reference-physics/synthetic-results",
+  "command": "C:\\Users\\lguts\\OneDrive\\Desktop\\Test_Code\\InterfaceForge\\.claude\\worktrees\\reference-physics\\src\\interfaceforge\\__main__.py validate reference-physics C:/Users/lguts/AppData/Local/Temp/claude/s/288212753518/scratchpad/fx3/config.yaml --out examples/reference-physics/synthetic-results",
   "config": {
-    "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\config.yaml",
+    "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\config.yaml",
     "sha256": "2244ce9d83625ca3830bc5227814258f76eb48c51ad541d60b6329d4ed072fcc"
   },
   "roots": {},
   "code": {
-    "git_commit": "0daaa83decbfc87ea582469801132628491a877b",
+    "git_commit": "4d01082055a11e0301428eaf06fa7fbea489f50f",
     "git_dirty": false,
     "module_sha256": {
       "__init__.py": "74368cb867f20ad97d0f19c897fdd03e0492d433056d332e0b6f1f3dcc480be5",
@@ -17,8 +17,8 @@
       "fixtures.py": "df927acfccf36bb4a869327bf45085cd0c5c4a216001bbced0aaf9d74815c11f",
       "forces.py": "8159d70fabe8d88b7f046d50041fd4e3ab626c9a0c68158148b4b141bd8b04b6",
       "frames.py": "27845c82faf028e8f58a8e6f639e4f9e369461db2c5afb258265a566f9f43d7a",
-      "phases.py": "e988c67471d46af834c79bdbb7e85642d8c9901898919c7b49d62ddbd8176f88",
-      "run.py": "779b1866ebe8d446bbb937f8b8f6323dadfaa6a2bde4ef1fbdb97fef710428eb",
+      "phases.py": "1320ae743e1cc1e1c9c14c1693c23167f71f4e2fb57a57002ca51d0e42861310",
+      "run.py": "98fddd099cf481854572b407aab115d2cc7e9d5803573e3ebd68b43d0c06bc37",
       "surface_water.py": "268e022e2f624277884bf898f6d3edef83a7dceab8b1b2e81ee440d0cef4f9cf"
     }
   },
@@ -32,42 +32,42 @@
   ],
   "inputs": [
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\fapbi3\\large.extxyz",
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\fapbi3\\large.extxyz",
       "sha256": "3fface19f75c2bab5687a1b2cd80c954fa4fafefd03e972221f81d332378cdcb",
       "bytes": 152346
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\fapbi3\\small.extxyz",
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\fapbi3\\small.extxyz",
       "sha256": "eca0e8bd6623c9466a16e67e2bc1ed3c113597fe62a580fe36ce48215e84ec3b",
       "bytes": 24516
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\hfo2\\phase_energies.csv",
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\hfo2\\phase_energies.csv",
       "sha256": "1ecff73641b4a636f8eab459b950c8316237bf47edc6c65cfe9aa0dabba6220f",
       "bytes": 4375
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\nio\\aimd.extxyz",
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\nio\\aimd.extxyz",
       "sha256": "1b0b51f4708648876ceac2baf259ef33588e8a2dbae6525d787c6f8295953902",
       "bytes": 25960
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\nio\\model_md.extxyz",
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\nio\\model_md.extxyz",
       "sha256": "4155644eccf77d5176952828cd893e8763385d4d3fe4abc1a641caa85dfb4059",
       "bytes": 25960
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\sin_tin\\predictions.extxyz",
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\sin_tin\\predictions.extxyz",
       "sha256": "feda5f59d98749a6a91e06b1f01229bfcf83b35dcec3df9f06fc7ab53e55fecc",
       "bytes": 194921
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\sin_tin\\reference.extxyz",
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\sin_tin\\reference.extxyz",
       "sha256": "498f07289002abde9da30a0e9e23c8b4ab4fb9db451d957fabe15c50a4b9ba36",
       "bytes": 202988
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\sin_tin\\split_ledger.csv",
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\sin_tin\\split_ledger.csv",
       "sha256": "2d878b3d2f8ad6016eafa2aec49442bb2593ae6a0a3fb7cc8bf69ac058a2feb2",
       "bytes": 699
     }
@@ -668,5 +668,5 @@
     "phase_ordering_HfO2__synthetic.png"
   ],
   "launches_jobs": false,
-  "runtime_seconds": 2.16
+  "runtime_seconds": 1.76
 }

@@ -2,7 +2,7 @@
 
 > **SYNTHETIC FIXTURE OUTPUT.** Every number below comes from deterministic generated inputs. It demonstrates the checks; it is not campaign evidence.
 
-Run 2026-12-24T19:33:10Z, code `0daaa83decbf`, 2.2 s.
+Run 2026-12-24T19:34:19Z, code `4d01082055a1`, 1.8 s.
 
 A reference that disagrees with a second protocol is **sensitive**, not wrong. Calling a reference wrong needs independent evidence, which is reported as its own comparison when configured.
 
