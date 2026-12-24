@@ -224,7 +224,9 @@ def run_phase_ordering(
         "Static verdict only: energies at fixed or relaxed geometries. Finite-temperature "
         "phase selection (phonon, anharmonic or configurational free energy) is outside it.")
     result.plot = {"kind": "phase_ordering", "table": table, "reference": reference,
-                   "phases": phases, "unit": UNIT, "volumes": VOLUMES.pop(id(table), {})}
+                   "phases": phases, "unit": UNIT, "volumes": VOLUMES.pop(id(table), {}),
+                   "protocols": [("dft", level), ("model", model_id),
+                                 *[("dft", other) for other in others]]}
     result.counts["entries"] = sum(len(e) for v in table.values() for e in v.values())
     result.decide_all()
     for decision in result.decisions:

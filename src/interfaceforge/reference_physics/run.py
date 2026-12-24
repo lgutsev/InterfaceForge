@@ -178,7 +178,8 @@ def _plots(results: Sequence[CheckResult], out: Path, evidence: str) -> list[str
             for k, g in enumerate(names):
                 if groups[g]["ci"]:
                     ax.plot(groups[g]["ci"], [k, k], color="black", lw=1.2)
-                ax.text(values[k], k, f"  {values[k]:.0f}  (n={groups[g]['n_atoms']})",
+                edge = max(values[k], groups[g]["ci"][1] if groups[g]["ci"] else 0.0)
+                ax.text(edge, k, f"  {values[k]:.0f}  (n={groups[g]['n_atoms']})",
                         va="center", fontsize=7)
             ax.axvline(groups["all"]["rmse"], color="#444444", ls="--", lw=1)
             tolerance = result.plot.get("tolerance")
@@ -188,7 +189,9 @@ def _plots(results: Sequence[CheckResult], out: Path, evidence: str) -> list[str
                         fontsize=7, va="top")
             ax.set_yticks(range(len(names)), ["pooled (all atoms)" if g == "all" else g
                                               for g in names], fontsize=7)
-            ax.set_xlim(0, max(values) * 1.3)
+            ax.set_xlim(0, max(max(values), max((groups[g]["ci"][1] for g in names
+                                                 if groups[g]["ci"]), default=0.0)) * 1.3)
+            ax.set_ylim(-0.7, len(names) - 0.3)
             ax.set_xlabel(f"force component RMSE ({result.plot['unit']}); bar = 95% trajectory "
                           "bootstrap; grey = sparse", fontsize=8)
             ax.set_title(f"{result.system}: pooled vs motif-specific force error\n{banner}",
@@ -197,7 +200,8 @@ def _plots(results: Sequence[CheckResult], out: Path, evidence: str) -> list[str
         elif result.plot.get("kind") == "phase_ordering":
             table = result.plot["table"]
             reference = result.plot["reference"]
-            protocols = sorted({(s, p) for s, p, _ in table})
+            protocols = [p for p in result.plot["protocols"]
+                         if any(key[:2] == p for key in table)]
             fig, axes = plt.subplots(1, len(protocols), figsize=(3.6 * len(protocols), 3.4),
                                      sharey=True, squeeze=False)
             palette = {p: c for p, c in zip(result.plot["phases"], plt.cm.tab10.colors,
