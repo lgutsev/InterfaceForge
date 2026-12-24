@@ -2,9 +2,9 @@
   "schema_version": 1,
   "created_utc": "2026-12-24T19:34:19Z",
   "evidence": "synthetic",
-  "command": "C:\\Users\\lguts\\OneDrive\\Desktop\\Test_Code\\InterfaceForge\\.claude\\worktrees\\reference-physics\\src\\interfaceforge\\__main__.py validate reference-physics C:/Users/lguts/AppData/Local/Temp/claude/s/288212753518/scratchpad/fx3/config.yaml --out examples/reference-physics/synthetic-results",
+  "command": "<repo>\\src\\interfaceforge\\__main__.py validate reference-physics <fixtures>/config.yaml --out examples/reference-physics/synthetic-results",
   "config": {
-    "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\config.yaml",
+    "path": "<fixtures>\\config.yaml",
     "sha256": "2244ce9d83625ca3830bc5227814258f76eb48c51ad541d60b6329d4ed072fcc"
   },
   "roots": {},
@@ -32,42 +32,42 @@
   ],
   "inputs": [
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\fapbi3\\large.extxyz",
+      "path": "<fixtures>\\fapbi3\\large.extxyz",
       "sha256": "3fface19f75c2bab5687a1b2cd80c954fa4fafefd03e972221f81d332378cdcb",
       "bytes": 152346
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\fapbi3\\small.extxyz",
+      "path": "<fixtures>\\fapbi3\\small.extxyz",
       "sha256": "eca0e8bd6623c9466a16e67e2bc1ed3c113597fe62a580fe36ce48215e84ec3b",
       "bytes": 24516
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\hfo2\\phase_energies.csv",
+      "path": "<fixtures>\\hfo2\\phase_energies.csv",
       "sha256": "1ecff73641b4a636f8eab459b950c8316237bf47edc6c65cfe9aa0dabba6220f",
       "bytes": 4375
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\nio\\aimd.extxyz",
+      "path": "<fixtures>\\nio\\aimd.extxyz",
       "sha256": "1b0b51f4708648876ceac2baf259ef33588e8a2dbae6525d787c6f8295953902",
       "bytes": 25960
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\nio\\model_md.extxyz",
+      "path": "<fixtures>\\nio\\model_md.extxyz",
       "sha256": "4155644eccf77d5176952828cd893e8763385d4d3fe4abc1a641caa85dfb4059",
       "bytes": 25960
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\sin_tin\\predictions.extxyz",
+      "path": "<fixtures>\\sin_tin\\predictions.extxyz",
       "sha256": "feda5f59d98749a6a91e06b1f01229bfcf83b35dcec3df9f06fc7ab53e55fecc",
       "bytes": 194921
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\sin_tin\\reference.extxyz",
+      "path": "<fixtures>\\sin_tin\\reference.extxyz",
       "sha256": "498f07289002abde9da30a0e9e23c8b4ab4fb9db451d957fabe15c50a4b9ba36",
       "bytes": 202988
     },
     {
-      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx3\\sin_tin\\split_ledger.csv",
+      "path": "<fixtures>\\sin_tin\\split_ledger.csv",
       "sha256": "2d878b3d2f8ad6016eafa2aec49442bb2593ae6a0a3fb7cc8bf69ac058a2feb2",
       "bytes": 699
     }
