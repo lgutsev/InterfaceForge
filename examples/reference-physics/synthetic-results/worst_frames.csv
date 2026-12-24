@@ -1,0 +1,58 @@
+evidence,system,check,comparison,subset,group,rank,campaign,trajectory,source_frame,atom_index,species,error_meV_per_Ang,reference_force_meV_per_Ang,context
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,all,1,synthetic,synthetic_ifc_0,0,31,N,798.12,340.575,region=interface cn=2 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,all,2,synthetic,synthetic_ifc_0,20,27,N,769.874,618.008,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,all,3,synthetic,synthetic_ifc_1,0,27,N,663.74,481.176,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,species=N,1,synthetic,synthetic_ifc_0,0,31,N,798.12,340.575,region=interface cn=2 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,species=N,2,synthetic,synthetic_ifc_0,20,27,N,769.874,618.008,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,species=N,3,synthetic,synthetic_ifc_1,0,27,N,663.74,481.176,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,species=Si,1,synthetic,synthetic_ifc_2,0,56,Si,120.522,481.93,region=SiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,species=Si,2,synthetic,synthetic_ifc_2,20,50,Si,115.792,826.519,region=SiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,species=Si,3,synthetic,synthetic_ifc_0,30,44,Si,115.475,1539.75,region=SiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,species=Ti,1,synthetic,synthetic_ifc_1,10,18,Ti,113.072,561.166,region=TiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,species=Ti,2,synthetic,synthetic_ifc_1,30,22,Ti,111.731,479.083,region=TiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,species=Ti,3,synthetic,synthetic_ifc_1,10,10,Ti,108.23,1002.12,region=TiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,region=SiN,1,synthetic,synthetic_ifc_2,0,56,Si,120.522,481.93,region=SiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,region=SiN,2,synthetic,synthetic_ifc_2,20,50,Si,115.792,826.519,region=SiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,region=SiN,3,synthetic,synthetic_ifc_0,30,44,Si,115.475,1539.75,region=SiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,region=TiN,1,synthetic,synthetic_ifc_0,10,11,N,120.673,571.405,region=TiN cn=4 nearest_contact_A=1.948 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,region=TiN,2,synthetic,synthetic_ifc_2,50,21,N,116.036,636.08,region=TiN cn=5 nearest_contact_A=2.007 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,region=TiN,3,synthetic,synthetic_ifc_1,10,18,Ti,113.072,561.166,region=TiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,region=interface,1,synthetic,synthetic_ifc_0,0,31,N,798.12,340.575,region=interface cn=2 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,region=interface,2,synthetic,synthetic_ifc_0,20,27,N,769.874,618.008,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,region=interface,3,synthetic,synthetic_ifc_1,0,27,N,663.74,481.176,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:2,1,synthetic,synthetic_ifc_0,0,31,N,798.12,340.575,region=interface cn=2 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:2,2,synthetic,synthetic_ifc_2,10,31,N,590.644,356.602,region=interface cn=2 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:2,3,synthetic,synthetic_ifc_3,10,31,N,538.194,413.257,region=interface cn=2 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:4,1,synthetic,synthetic_ifc_0,20,27,N,769.874,618.008,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:4,2,synthetic,synthetic_ifc_1,0,27,N,663.74,481.176,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:4,3,synthetic,synthetic_ifc_3,30,27,N,617.888,740.27,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:5,1,synthetic,synthetic_ifc_2,50,21,N,116.036,636.08,region=TiN cn=5 nearest_contact_A=2.007 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:5,2,synthetic,synthetic_ifc_2,50,39,N,101.638,432.482,region=interface cn=5 nearest_contact_A=1.975 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:5,3,synthetic,synthetic_ifc_3,40,23,N,100.431,1067.76,region=TiN cn=5 nearest_contact_A=1.988 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:6,1,synthetic,synthetic_ifc_0,40,49,N,104.163,627.176,region=SiN cn=6 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:6,2,synthetic,synthetic_ifc_2,0,49,N,99.6532,879.689,region=SiN cn=6 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=N:6,3,synthetic,synthetic_ifc_1,50,67,N,87.5275,1469.25,region=interface cn=6 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Si:4,1,synthetic,synthetic_ifc_2,0,56,Si,120.522,481.93,region=SiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Si:4,2,synthetic,synthetic_ifc_0,30,44,Si,115.475,1539.75,region=SiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Si:4,3,synthetic,synthetic_ifc_2,20,60,Si,90.5777,1197.91,region=SiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Si:5,1,synthetic,synthetic_ifc_2,20,50,Si,115.792,826.519,region=SiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Si:5,2,synthetic,synthetic_ifc_1,10,40,Si,102.95,376.06,region=SiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Si:5,3,synthetic,synthetic_ifc_0,50,64,Si,102.361,474.142,region=SiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Si:6,1,synthetic,synthetic_ifc_0,50,58,Si,73.7688,1576.95,region=SiN cn=6 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Si:6,2,synthetic,synthetic_ifc_2,0,58,Si,73.7419,664.216,region=SiN cn=6 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Si:6,3,synthetic,synthetic_ifc_3,0,58,Si,69.9986,1298.05,region=SiN cn=6 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Ti:4,1,synthetic,synthetic_ifc_1,10,18,Ti,113.072,561.166,region=TiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Ti:4,2,synthetic,synthetic_ifc_1,30,26,Ti,107.092,1030.26,region=TiN cn=4 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Ti:4,3,synthetic,synthetic_ifc_2,50,0,Ti,94.3851,711.035,region=TiN cn=4 mobile=False
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Ti:5,1,synthetic,synthetic_ifc_1,30,22,Ti,111.731,479.083,region=TiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Ti:5,2,synthetic,synthetic_ifc_1,10,10,Ti,108.23,1002.12,region=TiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Ti:5,3,synthetic,synthetic_ifc_0,30,14,Ti,102.275,1194.43,region=TiN cn=5 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Ti:6,1,synthetic,synthetic_ifc_3,30,4,Ti,74.101,1136.2,region=TiN cn=6 mobile=False
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Ti:6,2,synthetic,synthetic_ifc_0,50,4,Ti,69.0672,528.184,region=TiN cn=6 mobile=False
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,cn=Ti:6,3,synthetic,synthetic_ifc_1,10,4,Ti,63.9169,1207.31,region=TiN cn=6 mobile=False
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,short_NN=yes,1,synthetic,synthetic_ifc_0,0,31,N,798.12,340.575,region=interface cn=2 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,short_NN=yes,2,synthetic,synthetic_ifc_0,20,27,N,769.874,618.008,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,short_NN=yes,3,synthetic,synthetic_ifc_1,0,27,N,663.74,481.176,region=interface cn=4 nearest_contact_A=1.400 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,short_NN=no,1,synthetic,synthetic_ifc_2,50,63,N,125.771,1145.35,region=interface cn=4 nearest_contact_A=2.000 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,short_NN=no,2,synthetic,synthetic_ifc_0,10,11,N,120.673,571.405,region=TiN cn=4 nearest_contact_A=1.948 mobile=True
+synthetic,SiN-TiN (synthetic),motif_forces,model_fidelity,all_atoms,short_NN=no,3,synthetic,synthetic_ifc_2,50,21,N,116.036,636.08,region=TiN cn=5 nearest_contact_A=2.007 mobile=True

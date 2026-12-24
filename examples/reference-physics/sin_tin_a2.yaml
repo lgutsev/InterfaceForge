@@ -1,0 +1,77 @@
+# SiN-TiN A2: motif-resolved held-out force errors, read offline.
+#
+#   iface validate reference-physics examples/reference-physics/sin_tin_a2.yaml \
+#     --root release=<A2 release folder> --root calibration=<committee calibration folder> \
+#     --out <new results folder>
+#
+# Add --dry-run first: it lists every input path and whether it exists, reads no
+# data and writes nothing. Nothing here launches a job, runs a model or changes a
+# label, split or campaign record.
+evidence: campaign
+roots:
+  # Laptop defaults (dispatcher desk). Override with --root on another machine.
+  release: D:/MLIP_Work_Folder/sin_tin_a2/releases/a2_release_2026-10-28_7925c34
+  calibration: D:/SiN-TiN_Interface_Dispatch/results/A2p1_calibration_2026-11-01
+models:
+  # Checkpoints stay in model storage; hashes as recorded by the calibration run.
+  - {id: dpa2_virial_a2p1/model_000, sha256: 93e8bceb5a7b28b97c8d808864a22c5727fc00bcead4818133e6edc93b6b1ae0}
+  - {id: dpa2_virial_a2p1/model_001, sha256: 5b53b87b8909e29509c341d971d693fb78414717891ec87efb35ed8c0501c47d}
+  - {id: dpa2_virial_a2p1/model_002, sha256: 59ec6bc1766e768ebdf1dcdcc8f2f7a6f2bfb3dc23b68a74fa7262e2b8e41e1c}
+checks:
+  - kind: motif_forces
+    system: SiN-TiN A2
+    model:
+      dft_level: "A2 release labels (PBE, release a2_release_2026-10-28_7925c34), committee mean of dpa2_virial_a2p1 members 0-2"
+    reference:
+      format: extxyz
+      path: "{release}/test.extxyz"
+      forces_key: REF_forces
+      force_unit: eV/Ang
+      length_unit: Ang
+      campaign: sin_tin_a2
+      trajectory_key: source_run
+      frame_key: source_frame
+      mobile_mask_key: move_mask
+    predictions:
+      # Existing dispatcher product: per-atom |<F> - F_DFT| of the committee mean.
+      format: dispatch_calibration
+      calibration: "{calibration}/committee_calibration.json"
+      atoms: "{calibration}/atoms_test.npz"
+      deepmd_root: "{release}"
+      split: test
+      force_unit: eV/Ang
+      length_unit: Ang
+      campaign: sin_tin_a2
+    matching:
+      position_tolerance: 1.0e-4
+      cell_tolerance: 1.0e-4
+    split_history:
+      path: "{release}/release_ledger.tsv"
+      delimiter: "\t"
+      columns: {trajectory: source_run, frame: source_frame, split: split, geometry: geometry_digest, status: status}
+      training_splits: [train]
+      training_statuses: [kept, replaced, added]
+    motifs:
+      region:
+        # An atom is "interface" when both a Ti and a Si lie within the cutoff (periodic).
+        cutoff: 3.0
+        sides: {TiN: [Ti], SiN: [Si]}
+      coordination:
+        # SiN-TiN Dispatch scripts/structure_audit.py CN_CUTOFFS (commit d6e089f).
+        pair_cutoffs: {N-Si: 2.20, N-Ti: 2.60, O-Si: 2.00, O-Ti: 2.50, Si-Ti: 2.90}
+      short_contacts:
+        name: NN
+        species: [N, N]
+        cutoff: 1.704
+        cutoff_rationale: "1.2 x (r_cov,N + r_cov,N) = 1.704 A, the dispatcher's anion-pair rule (structure_audit.py ANION_BOND_FACTOR); bulk nearest N-N is >= 2.3 A"
+        sensitivity_deltas: [-0.15, 0.15]
+    time_ordered:
+      enabled: true      # test frames are sampled along the DFT MD reference runs
+      min_frames: 5
+    statistics: {min_trajectories: 3, min_atoms: 30, bootstrap_samples: 2000, seed: 0}
+    worst_per_group: 3
+    # No tolerances: none has been set for motif-level force errors, so every
+    # metric is reported as a measurement without a pass verdict. Add e.g.
+    #   tolerances:
+    #     force_component_rmse: {value: ..., unit: meV/Ang, rationale: "..."}
+    # once the PI records one.

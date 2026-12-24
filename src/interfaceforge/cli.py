@@ -29,7 +29,7 @@ from .campaign import build_plan, prepare_campaign, submit_campaign
 from .committee import collect_committee, verify_committee_bundle
 from .config import load_campaign, merge_interface_metadata, references_for
 from .data import collect_dataset
-from .errors import InterfaceForgeError, SafetyError
+from .errors import ConfigurationError, InterfaceForgeError, SafetyError
 from .exploration import generate_exploration
 from .geometry import (
     batch_slab_vacuum,
@@ -516,6 +516,22 @@ def cmd_validate(args: argparse.Namespace) -> int:
             include_polar=args.include_polar,
         )
         payload["outputs"] = write_interface_energy_reports(payload, args.output)
+    elif args.validation == "reference-physics":
+        from .reference_physics import run_reference_physics, write_fixtures
+
+        if args.write_fixtures:
+            payload = {"fixtures_config": str(write_fixtures(args.write_fixtures))}
+        else:
+            if not args.config or (not args.out and not args.dry_run):
+                raise ConfigurationError(
+                    "reference-physics needs CONFIG and --out RESULTS (or --dry-run)"
+                )
+            payload = run_reference_physics(
+                args.config,
+                args.out or ".",
+                roots=dict(parse_named_entry(item, "--root") for item in args.root),
+                dry=args.dry_run,
+            )
     else:
         payload = stratified_parity_from_csv(
             args.source,
@@ -2018,6 +2034,31 @@ def build_parser() -> argparse.ArgumentParser:
         "low-coordination cutoff (default: 10)",
     )
     stratified.set_defaults(func=cmd_validate)
+    reference_physics = validation.add_parser(
+        "reference-physics",
+        help="Opt-in: model fidelity vs reference sensitivity per observable, read offline "
+        "from existing predictions and DFT outputs (docs/reference-physics.md)",
+    )
+    reference_physics.add_argument("config", nargs="?", help="reference-physics YAML config")
+    reference_physics.add_argument("--out", help="New results directory (never overwritten)")
+    reference_physics.add_argument(
+        "--root",
+        action="append",
+        default=[],
+        metavar="NAME=PATH",
+        help="Override a `roots` entry of the config, e.g. --root release=/path/on/cluster",
+    )
+    reference_physics.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Resolve and list every input path; read no data and write nothing",
+    )
+    reference_physics.add_argument(
+        "--write-fixtures",
+        metavar="DIR",
+        help="Write the deterministic synthetic fixtures and their config into a new DIR",
+    )
+    reference_physics.set_defaults(func=cmd_validate)
 
     reference = commands.add_parser(
         "reference",

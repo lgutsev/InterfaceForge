@@ -1,0 +1,7 @@
+evidence,system,check,role,campaign,trajectory,source_frame,reason,detail
+synthetic,SiN-TiN (synthetic),motif_forces,prediction,synthetic,synthetic_ifc_2,30,duplicate_prediction_key,2 frames share this identity; none is used
+synthetic,SiN-TiN (synthetic),motif_forces,pair,synthetic,synthetic_ifc_1,20,atom_order_mismatch,"same composition, different species order"
+synthetic,SiN-TiN (synthetic),motif_forces,reference,synthetic,synthetic_ifc_2,30,no_prediction,no prediction frame with this identity
+synthetic,SiN-TiN (synthetic),motif_forces,reference,synthetic,synthetic_ifc_3,50,in_training_split,ledger split 'train'
+synthetic,HfO2 (synthetic),phase_ordering,entry,phase_table,dft/XC_B/relaxed,relaxed,missing_phase,tetragonal
+synthetic,FAPbI3 (synthetic),size_transfer,pair,synthetic,tiled_control,0,tiled_supercell_control,"exact (2, 2, 2) tiling: a consistency control, not an independently sampled large cell"

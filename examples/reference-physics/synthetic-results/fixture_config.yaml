@@ -1,0 +1,245 @@
+evidence: synthetic
+description: Deterministic fixtures for iface validate reference-physics. Not campaign evidence.
+models:
+- id: synthetic-checkpoint
+  sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+checks:
+- kind: motif_forces
+  system: SiN-TiN (synthetic)
+  model:
+    dft_level: synthetic functional A
+  reference:
+    format: extxyz
+    force_unit: eV/Ang
+    length_unit: Ang
+    campaign: synthetic
+    trajectory_key: source_run
+    frame_key: source_frame
+    path: sin_tin/reference.extxyz
+    forces_key: REF_forces
+    mobile_mask_key: move_mask
+  predictions:
+    format: extxyz
+    force_unit: eV/Ang
+    length_unit: Ang
+    campaign: synthetic
+    trajectory_key: source_run
+    frame_key: source_frame
+    path: sin_tin/predictions.extxyz
+    forces_key: MLIP_forces
+  split_history:
+    path: sin_tin/split_ledger.csv
+    columns:
+      trajectory: source_run
+      frame: source_frame
+      split: split
+    training_splits:
+    - train
+  motifs:
+    region:
+      cutoff: 2.5
+      sides:
+        TiN:
+        - Ti
+        SiN:
+        - Si
+    coordination:
+      pair_cutoffs:
+        N-Ti: 2.3
+        N-Si: 2.3
+    short_contacts:
+      name: NN
+      species:
+      - N
+      - N
+      cutoff: 1.7
+      cutoff_rationale: 1.2 x (r_cov,N + r_cov,N); fixture value
+      sensitivity_deltas:
+      - -0.15
+      - 0.15
+  time_ordered:
+    enabled: true
+    min_frames: 4
+    frame_interval_fs: 1.0
+  statistics:
+    min_trajectories: 3
+    min_atoms: 30
+    bootstrap_samples: 500
+    seed: 0
+  tolerances:
+    force_component_rmse:
+      value: 75.0
+      unit: meV/Ang
+      rationale: fixture threshold chosen so the pooled error passes
+- kind: phase_ordering
+  system: HfO2 (synthetic)
+  table: hfo2/phase_energies.csv
+  energy_unit: eV
+  length_unit: Ang
+  reference_phase: monoclinic
+  phases:
+  - monoclinic
+  - polar_orthorhombic
+  - Pbcn
+  - tetragonal
+  model:
+    id: model
+    dft_level: XC_A
+  sensitivity:
+    kind: xc
+    protocols:
+    - XC_B
+  tolerances:
+    phase_energy_difference:
+      value: 3.0
+      unit: meV/atom
+      rationale: fixture threshold
+    reference_phase_energy_shift:
+      value: 5.0
+      unit: meV/atom
+      rationale: fixture threshold
+    near_tie:
+      value: 2.0
+      unit: meV/atom
+      rationale: fixture resolution of a static energy difference
+- kind: size_transfer
+  system: FAPbI3 (synthetic)
+  checkpoint:
+    id: synthetic-checkpoint
+    sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+  model:
+    dft_level: synthetic functional A
+  sets:
+    small:
+      reference:
+        format: extxyz
+        path: fapbi3/small.extxyz
+        force_unit: eV/Ang
+        length_unit: Ang
+        campaign: synthetic
+        trajectory_key: source_run
+        frame_key: source_frame
+        forces_key: REF_forces
+      predictions:
+        format: extxyz
+        path: fapbi3/small.extxyz
+        force_unit: eV/Ang
+        length_unit: Ang
+        campaign: synthetic
+        trajectory_key: source_run
+        frame_key: source_frame
+        forces_key: MLIP_forces
+      conditions:
+        composition: FAPbI3
+        hydration: 0
+        temperature_K: 300
+        defect_concentration: 0.0
+        dft_settings: synthetic functional A
+      checkpoint: synthetic-checkpoint
+    large:
+      reference:
+        format: extxyz
+        path: fapbi3/large.extxyz
+        force_unit: eV/Ang
+        length_unit: Ang
+        campaign: synthetic
+        trajectory_key: source_run
+        frame_key: source_frame
+        forces_key: REF_forces
+      predictions:
+        format: extxyz
+        path: fapbi3/large.extxyz
+        force_unit: eV/Ang
+        length_unit: Ang
+        campaign: synthetic
+        trajectory_key: source_run
+        frame_key: source_frame
+        forces_key: MLIP_forces
+      conditions:
+        composition: FAPbI3
+        hydration: 0
+        temperature_K: 300
+        defect_concentration: 0.0
+        dft_settings: synthetic functional A
+      checkpoint: synthetic-checkpoint
+  statistics:
+    min_trajectories: 3
+    min_atoms: 10
+    bootstrap_samples: 500
+    seed: 0
+  tolerances:
+    size_transfer_rmse_ratio:
+      value: 1.25
+      unit: ratio
+      rationale: fixture threshold
+    tiling_force_consistency_max:
+      value: 1.0
+      unit: meV/Ang
+      rationale: translational images must agree
+- kind: interface_water
+  system: NiO/SAM (synthetic)
+  model:
+    dft_level: synthetic PBE+U
+  trajectories:
+  - id: pair_0
+    reference:
+      format: extxyz
+      path: nio/aimd.extxyz
+      length_unit: Ang
+      campaign: synthetic
+      frame_key: source_frame
+      time_ordered: true
+      frame_interval_fs: 10.0
+      conditions:
+        coverage: 1 OH + 1 H2O + 1 phosphonate per 8 Ni
+        spin: AFM-II
+        U_eV: 4.6
+        solvent: explicit water, top face only
+    model:
+      format: extxyz
+      path: nio/model_md.extxyz
+      length_unit: Ang
+      campaign: synthetic
+      frame_key: source_frame
+      time_ordered: true
+      frame_interval_fs: 10.0
+      conditions:
+        coverage: 1 OH + 1 H2O + 1 phosphonate per 8 Ni
+        spin: AFM-II
+        U_eV: 4.6
+        solvent: explicit water, top face only
+  surface:
+    axis: 2
+    metal: Ni
+    lattice_anion: O
+    layer_tolerance: 0.6
+    metal_anion_cutoff: 2.5
+    lattice_min_metal_neighbors: 2
+  water:
+    oh_cutoff: 1.25
+    proton_sharing_margin: 0.2
+    first_layer:
+    - 1.5
+    - 3.5
+  hydroxyl:
+    surface_band: 1.5
+  phosphonate:
+    species: P
+    p_o_cutoff: 1.9
+    metal_o_on: 2.4
+    metal_o_off: 2.8
+  statistics:
+    min_trajectories: 3
+  tolerances:
+    water_orientation_cos_difference:
+      value: 0.1
+      unit: cos
+      rationale: fixture threshold
+    oh_occupancy_difference:
+      value: 0.05
+      unit: fraction
+      rationale: fixture threshold
+    binding_persistence_difference:
+      value: 0.1
+      unit: fraction
+      rationale: fixture threshold
