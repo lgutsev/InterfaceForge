@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-24T19:33:10Z",
+  "evidence": "synthetic",
+  "command": "C:\\Users\\lguts\\OneDrive\\Desktop\\Test_Code\\InterfaceForge\\.claude\\worktrees\\reference-physics\\src\\interfaceforge\\__main__.py validate reference-physics C:/Users/lguts/AppData/Local/Temp/claude/s/288212753518/scratchpad/fx2/config.yaml --out examples/reference-physics/synthetic-results",
+  "config": {
+    "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\config.yaml",
+    "sha256": "2244ce9d83625ca3830bc5227814258f76eb48c51ad541d60b6329d4ed072fcc"
+  },
+  "roots": {},
+  "code": {
+    "git_commit": "0daaa83decbfc87ea582469801132628491a877b",
+    "git_dirty": false,
+    "module_sha256": {
+      "__init__.py": "74368cb867f20ad97d0f19c897fdd03e0492d433056d332e0b6f1f3dcc480be5",
+      "core.py": "533c85f1527ee46feeb7977f82295c545030fe618254a7400453dcfa8e1df4b7",
+      "fixtures.py": "df927acfccf36bb4a869327bf45085cd0c5c4a216001bbced0aaf9d74815c11f",
+      "forces.py": "8159d70fabe8d88b7f046d50041fd4e3ab626c9a0c68158148b4b141bd8b04b6",
+      "frames.py": "27845c82faf028e8f58a8e6f639e4f9e369461db2c5afb258265a566f9f43d7a",
+      "phases.py": "e988c67471d46af834c79bdbb7e85642d8c9901898919c7b49d62ddbd8176f88",
+      "run.py": "779b1866ebe8d446bbb937f8b8f6323dadfaa6a2bde4ef1fbdb97fef710428eb",
+      "surface_water.py": "268e022e2f624277884bf898f6d3edef83a7dceab8b1b2e81ee440d0cef4f9cf"
+    }
+  },
+  "models": [
+    {
+      "id": "synthetic-checkpoint",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sha256_source": "declared",
+      "path": null
+    }
+  ],
+  "inputs": [
+    {
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\fapbi3\\large.extxyz",
+      "sha256": "3fface19f75c2bab5687a1b2cd80c954fa4fafefd03e972221f81d332378cdcb",
+      "bytes": 152346
+    },
+    {
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\fapbi3\\small.extxyz",
+      "sha256": "eca0e8bd6623c9466a16e67e2bc1ed3c113597fe62a580fe36ce48215e84ec3b",
+      "bytes": 24516
+    },
+    {
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\hfo2\\phase_energies.csv",
+      "sha256": "1ecff73641b4a636f8eab459b950c8316237bf47edc6c65cfe9aa0dabba6220f",
+      "bytes": 4375
+    },
+    {
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\nio\\aimd.extxyz",
+      "sha256": "1b0b51f4708648876ceac2baf259ef33588e8a2dbae6525d787c6f8295953902",
+      "bytes": 25960
+    },
+    {
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\nio\\model_md.extxyz",
+      "sha256": "4155644eccf77d5176952828cd893e8763385d4d3fe4abc1a641caa85dfb4059",
+      "bytes": 25960
+    },
+    {
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\sin_tin\\predictions.extxyz",
+      "sha256": "feda5f59d98749a6a91e06b1f01229bfcf83b35dcec3df9f06fc7ab53e55fecc",
+      "bytes": 194921
+    },
+    {
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\sin_tin\\reference.extxyz",
+      "sha256": "498f07289002abde9da30a0e9e23c8b4ab4fb9db451d957fabe15c50a4b9ba36",
+      "bytes": 202988
+    },
+    {
+      "path": "C:\\Users\\lguts\\AppData\\Local\\Temp\\claude\\s\\288212753518\\scratchpad\\fx2\\sin_tin\\split_ledger.csv",
+      "sha256": "2d878b3d2f8ad6016eafa2aec49442bb2593ae6a0a3fb7cc8bf69ac058a2feb2",
+      "bytes": 699
+    }
+  ],
+  "versions": {
+    "python": "3.14.4",
+    "numpy": "2.4.4",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "ase": "3.29.0",
+    "matplotlib": "3.10.9",
+    "yaml": "6.0.3"
+  },
+  "checks": [
+    {
+      "system": "SiN-TiN (synthetic)",
+      "kind": "motif_forces",
+      "counts": {
+        "model_fidelity": {
+          "trajectories": 4,
+          "frames": 21,
+          "atoms": 1512
+        }
+      },
+      "rows": 138,
+      "exclusions": 4,
+      "status_counts": {
+        "model_fidelity": {
+          "fail": 6,
+          "measured": 74,
+          "pass": 31,
+          "untested": 1
+        },
+        "reference_geometry": {
+          "measured": 7
+        },
+        "reference_sensitivity": {
+          "untested": 19
+        }
+      },
+      "decisions": [
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:all",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:species=N",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:species=Si",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:species=Ti",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:region=SiN",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:region=TiN",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:region=interface",
+          "fidelity": "fail",
+          "sensitivity": "untested",
+          "decision": "improve_mlip",
+          "reason": "the model misses its own DFT level beyond tolerance; reference sensitivity is not established for this observable (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=N:2",
+          "fidelity": "fail",
+          "sensitivity": "untested",
+          "decision": "improve_mlip",
+          "reason": "the model misses its own DFT level beyond tolerance; reference sensitivity is not established for this observable (caveats: sparse, trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=N:4",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=N:5",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=N:6",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=Si:4",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=Si:5",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=Si:6",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: sparse, trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=Ti:4",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=Ti:5",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:cn=Ti:6",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: sparse, trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:short_NN=yes",
+          "fidelity": "fail",
+          "sensitivity": "untested",
+          "decision": "improve_mlip",
+          "reason": "the model misses its own DFT level beyond tolerance; reference sensitivity is not established for this observable (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "forces:short_NN=no",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: trajectory_shared_with_training)",
+          "missing": [
+            "fidelity: force_error_max: no tolerance configured, measurement only",
+            "fidelity: force_error_p95: no tolerance configured, measurement only",
+            "sensitivity: no second functional, volume protocol or independent measurement supplied for these geometries"
+          ]
+        },
+        {
+          "system": "SiN-TiN (synthetic)",
+          "observable": "coordination_persistence",
+          "fidelity": "untested",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: model fidelity is not established",
+          "missing": [
+            "fidelity: needs time-ordered model MD started from the same configurations; only reference trajectories were supplied",
+            "sensitivity: no comparison configured"
+          ]
+        }
+      ],
+      "weakest_supported_motif": {
+        "group": "short_NN=yes",
+        "rmse": 247.24494654986654,
+        "ci": [
+          233.50636986620816,
+          268.312152007482
+        ],
+        "status": "fail",
+        "n_atoms": 42,
+        "n_frames": 21,
+        "n_trajectories": 4,
+        "sparse": false,
+        "ratio": 4.889432979067458,
+        "p95": 661.4477871235563,
+        "max": 798.1196198129383,
+        "pooled_rmse": 50.567202292856166
+      },
+      "notes": []
+    },
+    {
+      "system": "HfO2 (synthetic)",
+      "kind": "phase_ordering",
+      "counts": {
+        "entries": 71
+      },
+      "rows": 119,
+      "exclusions": 1,
+      "status_counts": {
+        "model_fidelity": {
+          "measured": 1,
+          "pass": 23
+        },
+        "reference_geometry": {
+          "measured": 71
+        },
+        "reference_sensitivity": {
+          "sensitive": 23,
+          "untested": 1
+        }
+      },
+      "decisions": [
+        {
+          "system": "HfO2 (synthetic)",
+          "observable": "phase_energy:polar_orthorhombic",
+          "fidelity": "pass",
+          "sensitivity": "sensitive",
+          "decision": "check_dft_reference",
+          "reason": "the model reproduces its DFT level, and that level disagrees with the second protocol. This establishes sensitivity, not which reference is right; no independent evidence is configured to decide between them",
+          "missing": [
+            "independent evidence to discriminate between the two references"
+          ]
+        },
+        {
+          "system": "HfO2 (synthetic)",
+          "observable": "phase_energy:Pbcn",
+          "fidelity": "pass",
+          "sensitivity": "sensitive",
+          "decision": "check_dft_reference",
+          "reason": "the model reproduces its DFT level, and that level disagrees with the second protocol. This establishes sensitivity, not which reference is right; no independent evidence is configured to decide between them",
+          "missing": [
+            "independent evidence to discriminate between the two references"
+          ]
+        },
+        {
+          "system": "HfO2 (synthetic)",
+          "observable": "phase_energy:tetragonal",
+          "fidelity": "pass",
+          "sensitivity": "sensitive",
+          "decision": "check_dft_reference",
+          "reason": "the model reproduces its DFT level, and that level disagrees with the second protocol. This establishes sensitivity, not which reference is right; no independent evidence is configured to decide between them",
+          "missing": [
+            "sensitivity: phase missing for XC_B (dft) at relaxed",
+            "independent evidence to discriminate between the two references"
+          ]
+        },
+        {
+          "system": "HfO2 (synthetic)",
+          "observable": "phase_ordering",
+          "fidelity": "pass",
+          "sensitivity": "sensitive",
+          "decision": "check_dft_reference",
+          "reason": "the model reproduces its DFT level, and that level disagrees with the second protocol. This establishes sensitivity, not which reference is right; no independent evidence is configured to decide between them (caveats: unresolved_near_tie)",
+          "missing": [
+            "fidelity: discordant_phase_pairs: no tolerance configured, measurement only",
+            "independent evidence to discriminate between the two references"
+          ]
+        }
+      ],
+      "weakest_supported_motif": null,
+      "notes": [
+        "Static verdict only: energies at fixed or relaxed geometries. Finite-temperature phase selection (phonon, anharmonic or configurational free energy) is outside it."
+      ]
+    },
+    {
+      "system": "FAPbI3 (synthetic)",
+      "kind": "size_transfer",
+      "counts": {
+        "small": {
+          "frames": 12,
+          "atoms_per_cell": [
+            12
+          ],
+          "trajectories": 3
+        },
+        "large": {
+          "frames": 9,
+          "atoms_per_cell": [
+            96
+          ],
+          "trajectories": 3
+        }
+      },
+      "rows": 34,
+      "exclusions": 1,
+      "status_counts": {
+        "consistency_control": {
+          "pass": 2
+        },
+        "model_fidelity": {
+          "fail": 6,
+          "measured": 6
+        },
+        "reference_geometry": {
+          "measured": 14
+        },
+        "reference_sensitivity": {
+          "untested": 6
+        }
+      },
+      "decisions": [
+        {
+          "system": "FAPbI3 (synthetic)",
+          "observable": "size_transfer:C",
+          "fidelity": "fail",
+          "sensitivity": "untested",
+          "decision": "improve_mlip",
+          "reason": "the model misses its own DFT level beyond tolerance; reference sensitivity is not established for this observable",
+          "missing": [
+            "fidelity: large_minus_small: no tolerance configured, measurement only",
+            "sensitivity: no second DFT protocol supplied for the size classes"
+          ]
+        },
+        {
+          "system": "FAPbI3 (synthetic)",
+          "observable": "size_transfer:H",
+          "fidelity": "fail",
+          "sensitivity": "untested",
+          "decision": "improve_mlip",
+          "reason": "the model misses its own DFT level beyond tolerance; reference sensitivity is not established for this observable",
+          "missing": [
+            "fidelity: large_minus_small: no tolerance configured, measurement only",
+            "sensitivity: no second DFT protocol supplied for the size classes"
+          ]
+        },
+        {
+          "system": "FAPbI3 (synthetic)",
+          "observable": "size_transfer:I",
+          "fidelity": "fail",
+          "sensitivity": "untested",
+          "decision": "improve_mlip",
+          "reason": "the model misses its own DFT level beyond tolerance; reference sensitivity is not established for this observable",
+          "missing": [
+            "fidelity: large_minus_small: no tolerance configured, measurement only",
+            "sensitivity: no second DFT protocol supplied for the size classes"
+          ]
+        },
+        {
+          "system": "FAPbI3 (synthetic)",
+          "observable": "size_transfer:N",
+          "fidelity": "fail",
+          "sensitivity": "untested",
+          "decision": "improve_mlip",
+          "reason": "the model misses its own DFT level beyond tolerance; reference sensitivity is not established for this observable",
+          "missing": [
+            "fidelity: large_minus_small: no tolerance configured, measurement only",
+            "sensitivity: no second DFT protocol supplied for the size classes"
+          ]
+        },
+        {
+          "system": "FAPbI3 (synthetic)",
+          "observable": "size_transfer:Pb",
+          "fidelity": "fail",
+          "sensitivity": "untested",
+          "decision": "improve_mlip",
+          "reason": "the model misses its own DFT level beyond tolerance; reference sensitivity is not established for this observable",
+          "missing": [
+            "fidelity: large_minus_small: no tolerance configured, measurement only",
+            "sensitivity: no second DFT protocol supplied for the size classes"
+          ]
+        },
+        {
+          "system": "FAPbI3 (synthetic)",
+          "observable": "size_transfer:all",
+          "fidelity": "fail",
+          "sensitivity": "untested",
+          "decision": "improve_mlip",
+          "reason": "the model misses its own DFT level beyond tolerance; reference sensitivity is not established for this observable",
+          "missing": [
+            "fidelity: large_minus_small: no tolerance configured, measurement only",
+            "sensitivity: no second DFT protocol supplied for the size classes"
+          ]
+        }
+      ],
+      "weakest_supported_motif": null,
+      "notes": [
+        "No split ledger configured: every frame is flagged split_unknown.",
+        "No split ledger configured: every frame is flagged split_unknown.",
+        "Fixed checkpoint: synthetic-checkpoint (sha256 0000000000000000000000000000000000000000000000000000000000000000)."
+      ]
+    },
+    {
+      "system": "NiO/SAM (synthetic)",
+      "kind": "interface_water",
+      "counts": {
+        "trajectory_pairs": 1
+      },
+      "rows": 22,
+      "exclusions": 0,
+      "status_counts": {
+        "model_fidelity": {
+          "pass": 4,
+          "untested": 1
+        },
+        "reference_geometry": {
+          "measured": 10,
+          "untested": 2
+        },
+        "reference_sensitivity": {
+          "untested": 5
+        }
+      },
+      "decisions": [
+        {
+          "system": "NiO/SAM (synthetic)",
+          "observable": "water_orientation:top",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: sparse)",
+          "missing": [
+            "sensitivity: no trajectory under a second functional, U value or independent measurement"
+          ]
+        },
+        {
+          "system": "NiO/SAM (synthetic)",
+          "observable": "oh_occupancy:top",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: sparse)",
+          "missing": [
+            "sensitivity: no trajectory under a second functional, U value or independent measurement"
+          ]
+        },
+        {
+          "system": "NiO/SAM (synthetic)",
+          "observable": "water_orientation:bottom",
+          "fidelity": "untested",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: model fidelity is not established (caveats: sparse)",
+          "missing": [
+            "fidelity: no first-layer water on the bottom face of the reference trajectory pair_0; a dry slab cannot supply a water statistic",
+            "sensitivity: no trajectory under a second functional, U value or independent measurement"
+          ]
+        },
+        {
+          "system": "NiO/SAM (synthetic)",
+          "observable": "oh_occupancy:bottom",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: sparse)",
+          "missing": [
+            "sensitivity: no trajectory under a second functional, U value or independent measurement"
+          ]
+        },
+        {
+          "system": "NiO/SAM (synthetic)",
+          "observable": "phosphonate_binding",
+          "fidelity": "pass",
+          "sensitivity": "untested",
+          "decision": "collect_missing_evidence",
+          "reason": "no verdict is supported: reference sensitivity is not established (caveats: sparse)",
+          "missing": [
+            "sensitivity: no trajectory under a second functional, U value or independent measurement"
+          ]
+        }
+      ],
+      "weakest_supported_motif": null,
+      "notes": [
+        "Water assignment: each H belongs to its nearest O (minimum image) within 1.25 A and changes owner only when another O is closer by more than 0.2 A (hysteresis); a water is a non-lattice, non-phosphonate O holding exactly two H. First layer: O between 1.5 and 3.5 A outside the outermost metal plane of each face. Lattice-OH band: 1.5 A. Faces are scored separately against their own outward normal."
+      ]
+    }
+  ],
+  "plots": [
+    "pooled_vs_motif_SiN_TiN__synthetic.png",
+    "phase_ordering_HfO2__synthetic.png"
+  ],
+  "launches_jobs": false,
+  "runtime_seconds": 2.16
+}
